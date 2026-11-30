@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça os perfis fictícios, as áreas de pesquisa e os projetos deste diretório acadêmico demonstrativo da UFRRJ.">
+  <title>{% block titulo %}{% endblock %} | Conecta Rural</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ raiz }}estilos.css">
+  <link rel="alternate" type="text/turtle" title="Grafo de dados em Turtle" href="{{ raiz }}ontologia/dados.ttl">
+  {% block meta %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="{{ raiz }}">Conecta Rural</a>
+      <nav aria-label="Navegação principal">
+        <a href="{{ raiz }}#docentes">Docentes</a>
+        <a href="{{ raiz }}#discentes">Discentes</a>
+        <a href="{{ raiz }}ontologia/">Dados abertos</a>
+      </nav>
+    </div>
+  </header>
+  <main>{% block conteudo %}{% endblock %}</main>
+  <footer class="site-footer">Perfis fictícios para a atividade de Web Semântica da UFRRJ.</footer>
+</body>
+</html>

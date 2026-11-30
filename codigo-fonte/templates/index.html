@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Diretório acadêmico{% endblock %}
+{% block conteudo %}
+<div class="directory-intro">
+  <h1>Diretório acadêmico</h1>
+  <p>Conheça os perfis fictícios, as áreas de pesquisa e os projetos deste diretório acadêmico demonstrativo da UFRRJ.</p>
+</div>
+{% for tipo, secao in [('Docente', 'Docentes'), ('Discente', 'Discentes')] %}
+<section id="{{ secao|lower }}" aria-labelledby="{{ secao|lower }}-titulo">
+  <h2 id="{{ secao|lower }}-titulo">{{ secao }}</h2>
+  <ul class="profile-grid">
+    {% for chave, perfil in perfis.items() if perfil.tipo == tipo %}
+    <li class="card">
+      <h3><a href="perfis/{{ chave }}/">{{ perfil.nome }}</a></h3>
+      <p>{{ entidades[perfil.departamento if tipo == 'Docente' else perfil.curso].nome }}</p>
+      <ul class="tag-list" aria-label="Áreas">
+        {% for area in perfil.get('areas', []) %}<li>{{ entidades[area].nome }}</li>{% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

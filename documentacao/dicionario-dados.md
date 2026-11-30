@@ -4,6 +4,29 @@
 
 Este documento especifica o dicionário de dados do **Diretório Semântico de Perfis Acadêmicos da Universidade Federal Rural do Rio de Janeiro (UFRRJ)**, definindo o significado, a tipagem concreta, a obrigatoriedade, a multiplicidade e as regras de validação e padronização de todos os campos que compõem os perfis acadêmicos, suas entidades relacionadas e os metadados de publicação do conjunto de dados.
 
+### 1.1 Campos usados na demonstração
+
+Uma chave de referência é uma string JSON que identifica um registro
+em `perfis`, `entidades` ou `termosInstitucionais`. No RDF, a referência
+é representada pela IRI do recurso correspondente.
+
+| Campo no catálogo | Tipo e regra | Representação no RDF |
+| --- | --- | --- |
+| Chave do perfil ou da entidade | String, uma por registro. Exemplo: `joao-exemplo`. | Fragmento da IRI do recurso em `dados.ttl`. |
+| `perfis.*.tipo` | String obrigatória: `Docente` ou `Discente`. | `rdf:type`. |
+| `perfis.*.nome`, `perfis.*.descricao` | Strings com o nome de exibição e a apresentação do perfil. | `foaf:name`, `dct:description`. |
+| `perfis.*.instituicao`, `perfis.*.unidade` | Chaves obrigatórias. A unidade pertence à instituição indicada. | `ex:instituicao`, `ex:unidade`. |
+| `perfis.*.departamento`, `perfis.*.cargo` | Chave do departamento e texto do cargo, usados nos docentes. | `ex:departamento`, `ex:cargo`. |
+| `perfis.*.curso`, `perfis.*.ingresso` | Chave do curso e ano inteiro de quatro dígitos, usados nos discentes. | `ex:cursa`, `ex:ingresso` com `xsd:gYear`. |
+| `perfis.*.termoVinculo` | Chave opcional em `termosInstitucionais` que classifica o vínculo. | `ex:termoVinculo` para um conceito SKOS. |
+| `perfis.*.areas`, `disciplinas`, `grupos` | Listas de chaves de entidades do tipo correspondente. | `ex:area`, `ex:leciona` ou `ex:estuda`, `ex:participaGrupo`. |
+| `perfis.*.formacoes` | Lista de objetos com `titulo`, chave `instituicao` e `ano` opcional. | `ex:formacao`, com `rdfs:label`, `ex:instituicaoFormadora` e `ex:anoConclusao` quando houver. |
+| `perfis.*.projetos` | Lista de chaves. Quem participa do mesmo projeto usa a mesma chave. | `ex:participaProjeto`. |
+| `perfis.*.papeisProjeto` | Objeto opcional. A chave precisa aparecer em `projetos`. O valor aponta para `termosInstitucionais`. | `ex:possuiParticipacao` para o registro com `ex:noProjeto` e `ex:papelNoProjeto`. |
+| `entidades.*.superior`, `entidades.*.unidade` | Chaves que registram a hierarquia institucional ou a unidade responsável pelo curso. | `org:unitOf`, `ex:unidadeDoCurso`. |
+| `entidades.*.pesquisa` | Booleano opcional de projeto. `true` indica projeto de pesquisa. | Tipo adicional `ex:ProjetoPesquisa`. |
+| `entidades.*.ano`, `entidades.*.autores` | Em uma produção, ano inteiro e lista com pelo menos uma chave válida de perfil. | `dct:issued` com `xsd:gYear` e `ex:autor` para cada autor registrado. |
+
 ### Convenções Adotadas
 - **Nomenclatura:** todos os campos e propriedades seguem estritamente o padrão `camelCase`.
 - **Tipos concretos:** utilizam-se tipos de dados XML Schema (`xsd:string`, `xsd:gYear`, `xsd:date`, `xsd:anyURI`), referências a recursos do domínio (`IRI`) e termos padronizados de vocabulário controlado (`Termo Controlado`).

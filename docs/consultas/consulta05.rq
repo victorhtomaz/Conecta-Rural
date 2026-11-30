@@ -1,0 +1,17 @@
+BASE <http://localhost:8000/ontologia/>
+PREFIX ex: <ontologia.owl#>
+PREFIX id: <dados.ttl#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+
+SELECT ?publicacao ?ano ?coautor WHERE {
+  VALUES ?docente { id:ana-exemplo }
+  ?docente a ex:Docente .
+  ?pub a ex:Publicacao ; ex:autor ?docente ; dct:title ?publicacao ; dct:issued ?ano .
+  OPTIONAL {
+    ?pub ex:autor ?outro .
+    FILTER(?outro != ?docente)
+    ?outro foaf:name ?coautor .
+  }
+}
+ORDER BY DESC(STR(?ano)) ?publicacao ?coautor

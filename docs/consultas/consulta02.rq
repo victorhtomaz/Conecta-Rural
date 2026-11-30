@@ -1,0 +1,12 @@
+BASE <http://localhost:8000/ontologia/>
+PREFIX ex: <ontologia.owl#>
+PREFIX id: <dados.ttl#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?discente ?curso WHERE {
+  VALUES ?c { id:sistemas-de-informacao }
+  ?p a ex:Discente ; foaf:name ?discente ; ex:cursa ?c .
+  ?c rdfs:label ?curso .
+}
+ORDER BY ?discente

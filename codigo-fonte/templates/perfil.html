@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% set docente = perfil.tipo == 'Docente' %}
+{% block titulo %}{{ perfil.nome }}{% endblock %}
+{% block meta %}<link rel="canonical" href="{{ base }}perfis/{{ chave }}/">{% endblock %}
+{% macro lista(titulo, chaves) %}
+{% if chaves %}
+<section class="card"><h2>{{ titulo }}</h2><ul class="clean-list">
+  {% for ref in chaves %}
+  <li>{{ entidades[ref].nome }}{% if entidades[ref].get('descricao') %} · {{ entidades[ref].descricao }}{% endif %}</li>
+  {% endfor %}
+</ul></section>
+{% endif %}
+{% endmacro %}
+{% block conteudo %}
+<section class="profile-heading" aria-labelledby="nome">
+  <span class="profile-photo" aria-hidden="true">{{ iniciais }}</span>
+  <div>
+    <p class="eyebrow">Perfil de {{ perfil.tipo|lower }}</p>
+    <h1 id="nome">{{ perfil.nome }}</h1>
+    <p class="role">{{ perfil.cargo if docente else entidades[perfil.curso].nome }}</p>
+    <p class="quick-info">{{ entidades[perfil.unidade].nome }}{% if not docente %} · Ingresso em {{ perfil.ingresso }}{% endif %}</p>
+  </div>
+</section>
+<div class="layout">
+  <div>
+    <section class="card"><h2>Apresentação</h2><p>{{ perfil.descricao }}</p></section>
+    {% if perfil.get('formacoes') %}
+    <section class="card" id="formacao"><h2>Formação acadêmica</h2><ul class="clean-list">
+      {% for item in perfil.formacoes %}
+      <li><strong>{{ item.titulo }}</strong> · {{ entidades[item.instituicao].nome }}{% if 'ano' in item %} ({{ item.ano }}){% endif %}</li>
+      {% endfor %}
+    </ul></section>
+    {% endif %}
+    {% if perfil.get('areas') %}
+    <section class="card"><h2>{{ 'Áreas de atuação' if docente else 'Áreas de interesse' }}</h2><ul class="tag-list">
+      {% for ref in perfil.areas %}<li>{{ entidades[ref].nome }}</li>{% endfor %}
+    </ul></section>
+    {% endif %}
+    {{ lista('Disciplinas', perfil.get('disciplinas', [])) }}
+    {{ lista('Projetos', perfil.get('projetos', [])) }}
+    {{ lista('Grupos de pesquisa', perfil.get('grupos', [])) }}
+    {% if perfil.get('atividades') %}
+    <section class="card"><h2>Atividades acadêmicas</h2><ul class="clean-list">
+      {% for atividade in perfil.atividades %}<li>{{ atividade }}</li>{% endfor %}
+    </ul></section>
+    {% endif %}
+    {% if producoes %}
+    <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
+      {% for item in producoes %}
+      <li><strong>{{ item.nome }}</strong> ({{ item.ano }})<br>
+        {% for autor in item.autores -%}
+        {% if autor == chave %}{{ perfis[autor].nome }}{% else %}<a href="../{{ autor }}/">{{ perfis[autor].nome }}</a>{% endif %}{{ ', ' if not loop.last else '' }}
+        {%- endfor %}
+      </li>
+      {% endfor %}
+    </ul></section>
+    {% endif %}
+  </div>
+  <aside>
+    <section class="card">
+      <h2>Vínculo institucional</h2>
+      <dl class="contact-list">
+        <div><dt>Instituição</dt><dd>{{ entidades[perfil.instituicao].nome }}</dd></div>
+        <div><dt>Unidade</dt><dd>{{ entidades[perfil.unidade].nome }}</dd></div>
+        {% if docente %}
+        <div><dt>Departamento</dt><dd>{{ entidades[perfil.departamento].nome }}</dd></div>
+        {% else %}
+        <div><dt>Curso</dt><dd>{{ entidades[perfil.curso].nome }}</dd></div>
+        {% endif %}
+      </dl>
+    </section>
+    {% if perfil.get('formacoes') or producoes or perfil.get('links') %}
+    <section class="card"><h2>Currículo acadêmico</h2><ul class="social-links">
+      {% if perfil.get('formacoes') %}<li><a href="#formacao">Formação</a></li>{% endif %}
+      {% if producoes %}<li><a href="#producoes">Produções</a></li>{% endif %}
+      {% for link in perfil.get('links', []) %}<li><a href="{{ link.url }}">{{ link.rotulo }}</a></li>{% endfor %}
+    </ul></section>
+    {% endif %}
+    <section class="card">
+      <h2>Serviços de perfis acadêmicos</h2>
+      <ul class="social-links">
+        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
+        <li><a href="https://orcid.org/">ORCID</a></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Dados do perfil</h2>
+      <p class="note">URI da pessoa</p>
+      <a class="uri" href="{{ raiz }}ontologia/dados.ttl#{{ chave }}">{{ uri }}</a>
+      {% if perfil.get('areas') %}
+      <ul class="clean-list">
+        {% for ref in perfil.areas if entidades[ref].get('referencia') %}
+        <li><a href="{{ entidades[ref].referencia }}">{{ entidades[ref].nome }} no Wikidata</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

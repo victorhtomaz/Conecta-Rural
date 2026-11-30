@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Dados abertos{% endblock %}
+{% block conteudo %}
+<div class="directory-intro">
+  <h1>Dados abertos</h1>
+  <p>Explore o mesmo catálogo que alimenta os perfis acadêmicos.</p>
+</div>
+<section class="card">
+  <h2>Arquivos do grafo</h2>
+  <ul class="clean-list">
+    <li><a href="dados.ttl">Dados acadêmicos em Turtle</a></li>
+    <li><a href="ontologia.ttl">Ontologia OWL em Turtle</a></li>
+    <li><a href="ontologia.owl">Ontologia OWL em RDF/XML</a></li>
+  </ul>
+  <p>Fonte dos perfis: exemplos fictícios do professor e exemplos complementares do projeto.</p>
+  <p>Dados sob <a href="{{ licenca }}">CC BY 4.0</a> · Atualização em <time datetime="{{ catalogo.atualizacao }}">{{ catalogo.atualizacao.split('-')|reverse|join('/') }}</time></p>
+</section>
+<section class="card">
+  <h2>Referências no Wikidata</h2>
+  <ul class="clean-list">
+    {% for chave, item in catalogo.entidades.items() if item.get('referencia') %}
+    <li><a href="dados.ttl#{{ chave }}">{{ item.nome }} no grafo</a> · <a href="{{ item.referencia }}">{{ item.nome }} no Wikidata</a></li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="card">
+  <h2>Consultas SPARQL</h2>
+  <ol class="query-list">
+    {% for pergunta in ['Docentes e seus departamentos', 'Discentes por curso', 'Docentes por área', 'Docentes e discentes em um mesmo projeto', 'Publicações e coautores de um docente', 'Pessoas vinculadas a uma unidade'] %}
+    {% set arquivo = 'consulta%02d'|format(loop.index) %}
+    <li>{{ pergunta }} · <a href="../consultas/{{ arquivo }}.rq" aria-label="SPARQL de {{ pergunta|lower }}">SPARQL</a> · <a href="../consultas/resultados/{{ arquivo }}.csv" aria-label="CSV de {{ pergunta|lower }}">Resultado</a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

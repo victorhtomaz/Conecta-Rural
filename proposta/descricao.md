@@ -11,6 +11,31 @@ O objetivo deste projeto é modelar, implementar e publicar um **Diretório Sem�
 3. Identificados por **URIs públicas** e interligados a recursos externos relevantes na Web de Dados;
 4. Consultáveis semanticamente por meio de **SPARQL** para responder a perguntas de competência sobre a comunidade acadêmica.
 
+## Recorte implementado nesta entrega
+
+O Conecta Rural reúne dois docentes e dois discentes fictícios no
+contexto institucional da UFRRJ. A página inicial organiza os perfis
+em duas seções. O gerador Python lê `catalogo.json` e usa Jinja2 para
+gerar as páginas HTML. A mesma execução gera a ontologia OWL, o grafo
+Turtle e os resultados das seis consultas SPARQL.
+
+Cada perfil leva à sua URI no grafo. As publicações com coautores
+cadastrados também oferecem links para os respectivos perfis. Os
+termos de vínculo e os papéis em projetos são representados no RDF
+com conceitos SKOS. Busca, filtros dinâmicos e JSON-LD pertencem ao
+escopo descrito na proposta original.
+
+### Justificativa dos campos principais
+
+| Campo ou relação | Por que foi incluído na demonstração |
+| --- | --- |
+| Nome e apresentação | Ajudam o leitor a identificar a pessoa e conhecer sua trajetória acadêmica. |
+| Instituição, unidade, departamento e curso | Permitem localizar docentes por departamento, discentes por curso e ambos pela unidade acadêmica. |
+| Cargo, ingresso e termo de vínculo | Mostram o cargo docente, o ano de ingresso discente e a classificação institucional de cada perfil. |
+| Formação, disciplinas e áreas | Contextualizam a trajetória acadêmica e permitem a consulta por área de atuação ou interesse. |
+| Projetos e papéis | Uma chave compartilhada identifica quem participa do mesmo projeto. O papel descreve o que a pessoa faz naquele projeto. |
+| Título, ano e autores | Identificam as produções e permitem consultar quais pessoas foram registradas como autoras de cada obra. |
+
 ---
 
 ## 2. Público-Alvo

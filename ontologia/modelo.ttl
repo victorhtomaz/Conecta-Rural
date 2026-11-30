@@ -1,0 +1,90 @@
+@prefix ex: <ontologia.owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<ontologia.owl> a owl:Ontology ;
+    dct:title "Vocabulário de perfis acadêmicos"@pt-BR ;
+    owl:versionInfo "1.0.0" .
+
+ex:Pessoa a owl:Class ; rdfs:label "Pessoa do diretório"@pt-BR ; rdfs:subClassOf foaf:Person .
+ex:Docente a owl:Class ; rdfs:label "Docente"@pt-BR ; rdfs:subClassOf ex:Pessoa,
+    [ a owl:Restriction ; owl:onProperty ex:departamento ; owl:someValuesFrom ex:Departamento ] .
+ex:Discente a owl:Class ; rdfs:label "Discente"@pt-BR ; rdfs:subClassOf ex:Pessoa,
+    [ a owl:Restriction ; owl:onProperty ex:cursa ; owl:someValuesFrom ex:Curso ] .
+ex:Instituicao a owl:Class ; rdfs:label "Instituição"@pt-BR ; rdfs:subClassOf org:Organization .
+ex:UnidadeAcademica a owl:Class ; rdfs:label "Unidade acadêmica"@pt-BR ; rdfs:subClassOf org:OrganizationalUnit .
+ex:Departamento a owl:Class ; rdfs:label "Departamento"@pt-BR ; rdfs:subClassOf org:OrganizationalUnit .
+ex:Curso a owl:Class ; rdfs:label "Curso"@pt-BR .
+ex:Area a owl:Class ; rdfs:label "Área temática"@pt-BR ; rdfs:subClassOf skos:Concept .
+ex:Disciplina a owl:Class ; rdfs:label "Disciplina"@pt-BR .
+ex:Projeto a owl:Class ;
+    rdfs:label "Projeto acadêmico"@pt-BR .
+ex:ProjetoPesquisa a owl:Class ;
+    rdfs:label "Projeto de pesquisa"@pt-BR ;
+    rdfs:subClassOf ex:Projeto .
+ex:GrupoPesquisa a owl:Class ; rdfs:label "Grupo de pesquisa"@pt-BR ; rdfs:subClassOf org:Organization .
+ex:Producao a owl:Class ;
+    rdfs:label "Produção acadêmica"@pt-BR ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ex:autor ;
+        owl:someValuesFrom ex:Pessoa
+    ] .
+ex:Publicacao a owl:Class ; rdfs:label "Publicação"@pt-BR ; rdfs:subClassOf ex:Producao .
+ex:TrabalhoAcademico a owl:Class ; rdfs:label "Trabalho acadêmico"@pt-BR ; rdfs:subClassOf ex:Producao .
+
+ex:instituicao a owl:ObjectProperty ; rdfs:label "instituição de vínculo"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:Instituicao ; rdfs:subPropertyOf org:memberOf .
+ex:unidade a owl:ObjectProperty ; rdfs:label "unidade de vínculo"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:UnidadeAcademica ; rdfs:subPropertyOf org:memberOf .
+ex:departamento a owl:ObjectProperty ; rdfs:label "departamento de vínculo"@pt-BR ;
+    rdfs:domain ex:Docente ; rdfs:range ex:Departamento ; rdfs:subPropertyOf org:memberOf .
+ex:cursa a owl:ObjectProperty ; rdfs:label "cursa"@pt-BR ;
+    rdfs:domain ex:Discente ; rdfs:range ex:Curso .
+ex:unidadeDoCurso a owl:ObjectProperty ; rdfs:label "unidade responsável pelo curso"@pt-BR ;
+    rdfs:domain ex:Curso ; rdfs:range ex:UnidadeAcademica .
+ex:area a owl:ObjectProperty ; rdfs:label "área de atuação ou interesse"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:Area ; rdfs:subPropertyOf dct:subject .
+ex:leciona a owl:ObjectProperty ; rdfs:label "leciona disciplina"@pt-BR ;
+    rdfs:domain ex:Docente ; rdfs:range ex:Disciplina .
+ex:estuda a owl:ObjectProperty ; rdfs:label "estuda disciplina"@pt-BR ;
+    rdfs:domain ex:Discente ; rdfs:range ex:Disciplina .
+ex:participaProjeto a owl:ObjectProperty ; rdfs:label "participa de projeto"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:Projeto .
+ex:participaGrupo a owl:ObjectProperty ; rdfs:label "participa de grupo"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:GrupoPesquisa ; rdfs:subPropertyOf org:memberOf .
+ex:autor a owl:ObjectProperty ; rdfs:label "tem autoria registrada de"@pt-BR ;
+    rdfs:domain ex:Producao ; rdfs:range ex:Pessoa ; rdfs:subPropertyOf dct:creator .
+ex:formacao a owl:ObjectProperty ; rdfs:label "formação acadêmica"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range ex:Formacao .
+ex:Formacao a owl:Class ; rdfs:label "Formação"@pt-BR .
+ex:instituicaoFormadora a owl:ObjectProperty ; rdfs:label "instituição formadora"@pt-BR ;
+    rdfs:domain ex:Formacao ; rdfs:range ex:Instituicao .
+ex:anoConclusao a owl:DatatypeProperty ; rdfs:label "ano de conclusão"@pt-BR ;
+    rdfs:domain ex:Formacao ; rdfs:range xsd:gYear .
+ex:ingresso a owl:DatatypeProperty ; rdfs:label "ano de ingresso"@pt-BR ;
+    rdfs:domain ex:Discente ; rdfs:range xsd:gYear .
+ex:cargo a owl:DatatypeProperty ; rdfs:label "cargo docente"@pt-BR ;
+    rdfs:domain ex:Docente ; rdfs:range rdf:langString .
+ex:atividade a owl:DatatypeProperty ; rdfs:label "atividade acadêmica"@pt-BR ;
+    rdfs:domain ex:Pessoa ; rdfs:range rdf:langString .
+ex:ParticipacaoProjeto a owl:Class ;
+    rdfs:label "Participação em projeto"@pt-BR .
+ex:termoVinculo a owl:ObjectProperty ;
+    rdfs:domain ex:Pessoa ;
+    rdfs:range skos:Concept .
+ex:possuiParticipacao a owl:ObjectProperty ;
+    rdfs:domain ex:Pessoa ;
+    rdfs:range ex:ParticipacaoProjeto .
+ex:noProjeto a owl:ObjectProperty ;
+    rdfs:domain ex:ParticipacaoProjeto ;
+    rdfs:range ex:Projeto .
+ex:papelNoProjeto a owl:ObjectProperty ;
+    rdfs:domain ex:ParticipacaoProjeto ;
+    rdfs:range skos:Concept .

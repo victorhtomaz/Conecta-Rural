@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dct="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#instituicao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">instituição de vínculo</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Instituicao"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7df42ff081a543bf83a530cced77003cb3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://localhost:8000/ontologia/ontologia.owl#autor"/>
+    <owl:someValuesFrom rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#noProjeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#ParticipacaoProjeto"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Projeto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#anoConclusao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt-BR">ano de conclusão</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Formacao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#participaGrupo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">participa de grupo</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#GrupoPesquisa"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#leciona">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">leciona disciplina</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Docente"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Disciplina"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#TrabalhoAcademico">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Trabalho acadêmico</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Producao"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#ingresso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt-BR">ano de ingresso</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Discente"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#UnidadeAcademica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Unidade acadêmica</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Departamento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Departamento</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#OrganizationalUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dct:title xml:lang="pt-BR">Vocabulário de perfis acadêmicos</dct:title>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#ProjetoPesquisa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Projeto de pesquisa</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Projeto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Docente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Docente</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:subClassOf rdf:nodeID="n7df42ff081a543bf83a530cced77003cb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#atividade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt-BR">atividade acadêmica</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#participaProjeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">participa de projeto</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Projeto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#area">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">área de atuação ou interesse</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Area"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/subject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Formacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Formação</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#instituicaoFormadora">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">instituição formadora</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Formacao"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Instituicao"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#autor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">tem autoria registrada de</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Producao"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/creator"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#formacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">formação acadêmica</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Formacao"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#possuiParticipacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#ParticipacaoProjeto"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#departamento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">departamento de vínculo</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Docente"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Departamento"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#GrupoPesquisa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Grupo de pesquisa</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#Organization"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#papelNoProjeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#ParticipacaoProjeto"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Discente">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Discente</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:subClassOf rdf:nodeID="n7df42ff081a543bf83a530cced77003cb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Producao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Produção acadêmica</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n7df42ff081a543bf83a530cced77003cb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Publicacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Publicação</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Producao"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#unidade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">unidade de vínculo</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#UnidadeAcademica"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/org#memberOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#cursa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">cursa</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Discente"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Curso"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#termoVinculo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Pessoa"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Pessoa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Pessoa do diretório</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7df42ff081a543bf83a530cced77003cb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://localhost:8000/ontologia/ontologia.owl#departamento"/>
+    <owl:someValuesFrom rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Departamento"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#ParticipacaoProjeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Participação em projeto</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#estuda">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">estuda disciplina</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Discente"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Disciplina"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Area">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Área temática</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#unidadeDoCurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt-BR">unidade responsável pelo curso</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Curso"/>
+    <rdfs:range rdf:resource="http://localhost:8000/ontologia/ontologia.owl#UnidadeAcademica"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Instituicao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Instituição</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#Organization"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7df42ff081a543bf83a530cced77003cb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://localhost:8000/ontologia/ontologia.owl#cursa"/>
+    <owl:someValuesFrom rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Curso"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#cargo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt-BR">cargo docente</rdfs:label>
+    <rdfs:domain rdf:resource="http://localhost:8000/ontologia/ontologia.owl#Docente"/>
+    <rdfs:range rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Projeto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Projeto acadêmico</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Curso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Curso</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://localhost:8000/ontologia/ontologia.owl#Disciplina">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt-BR">Disciplina</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

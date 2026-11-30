@@ -8,6 +8,40 @@ Dentro do universo mais amplo da comunidade universitária — cuja taxonomia te
 
 O modelo representa exclusivamente as entidades, atributos intrínsecos, relacionamentos e regras da **realidade do domínio**, abstendo-se de aspectos de interface, apresentação visual ou implementação tecnológica.
 
+### 1.1 Correspondência com a demonstração
+
+Os diagramas conceituais descrevem o domínio universitário. O
+[diagrama da ontologia de aplicação](ontologia.md#diagrama-da-ontologia-de-aplicação)
+mostra as relações que o gerador produz a partir do catálogo atual.
+
+| Elemento do domínio | Como aparece na demonstração |
+| --- | --- |
+| `Pessoa`, `Docente` e `Discente` | Cada perfil tem um tipo no catálogo, `Docente` ou `Discente`, e uma URI no RDF. |
+| `VinculoInstitucional` | O vínculo atual é representado por relações diretas da pessoa com a instituição, a unidade e o departamento ou curso. `ex:termoVinculo` classifica esse vínculo. |
+| `CursoPrograma` | Aparece como `ex:Curso`. `ex:cursa` liga o discente ao curso e `ex:unidadeDoCurso` liga o curso à unidade. |
+| `AreaConhecimento` | Aparece como `ex:Area`. `ex:area` liga a pessoa a um descritor temático do esquema SKOS local. |
+| `ParticipacaoProjeto` | A lista `projetos` gera `ex:participaProjeto`. Quando existe um papel em `papeisProjeto`, o gerador cria uma participação com `ex:noProjeto` e `ex:papelNoProjeto`. |
+| `ParticipacaoGrupo` | A lista `grupos` gera a relação direta `ex:participaGrupo`. |
+| `ProducaoAcademica` | A obra aparece como `ex:Publicacao` ou `ex:TrabalhoAcademico` e aponta para os autores por `ex:autor`. |
+
+Histórico de vínculos, períodos de participação, orientações,
+mandatos e fomento pertencem ao modelo conceitual ampliado.
+
+#### Exemplos de rastreabilidade
+
+- **Matrícula de João Pereira.** No diagrama de aplicação, `ex:cursa`
+  liga Discente a Curso. No catálogo, `perfis.joao-exemplo.curso`
+  contém `sistemas-de-informacao`. O dicionário registra `curso` como
+  chave de uma entidade. No RDF, João aponta para Sistemas de
+  Informação e o curso aponta para o Instituto de Ciências Exatas.
+- **Papel de Rafael Monteiro Duarte.** No diagrama, `ex:possuiParticipacao`
+  liga Pessoa ao registro de participação. No catálogo,
+  `perfis.rafael-monteiro.papeisProjeto` associa `projeto-dados-abertos`
+  a `pesquisador-associado`. O dicionário registra esse campo como um
+  objeto com uma chave de projeto e um valor de papel. No RDF, o registro
+  aponta para o projeto por `ex:noProjeto` e para o papel por
+  `ex:papelNoProjeto`.
+
 ---
 
 ## 2. Diagramas Conceituais do Domínio

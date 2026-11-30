@@ -1,0 +1,12 @@
+PREFIX ex: <ontologia.owl#>
+PREFIX id: <dados.ttl#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?docente ?area WHERE {
+  VALUES ?a { id:dados-abertos }
+  ?p a ex:Docente ; foaf:name ?docente ; ex:area ?a .
+  ?a skos:prefLabel ?area .
+  FILTER(LANGMATCHES(LANG(?area), "pt"))
+}
+ORDER BY ?docente

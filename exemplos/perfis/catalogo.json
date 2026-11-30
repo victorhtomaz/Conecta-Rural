@@ -1,0 +1,90 @@
+{
+  "atualizacao": "2026-11-29",
+  "fontes": [
+    "Modelos fictícios de perfis fornecidos pelo professor Tiago Cruz de França para a disciplina de Web Semântica.",
+    "Perfis e atividades complementares fictícios elaborados para a atividade."
+  ],
+  "fontesInstitucionais": [
+    "https://institutos.ufrrj.br/ice/conhece-as-ofertas-do-instituto-de-ciencias-exatas/",
+    "https://institutos.ufrrj.br/ice/instituto/estrutura/"
+  ],
+  "termosInstitucionais": {
+    "docente": {"nome": "Docente"},
+    "docente-efetivo": {"nome": "Docente Efetivo", "termoPai": "docente"},
+    "professor-associado": {"nome": "Professor Associado", "termoPai": "docente-efetivo", "variantes": ["Professora Associada"]},
+    "professor-adjunto": {"nome": "Professor Adjunto", "termoPai": "docente-efetivo", "variantes": ["Professora Adjunta"]},
+    "discente": {"nome": "Discente", "variantes": ["Estudante"]},
+    "discente-graduacao": {"nome": "Discente de Graduação", "termoPai": "discente", "variantes": ["Estudante de Graduação"]},
+    "discente-bacharelado": {"nome": "Discente de Bacharelado", "termoPai": "discente-graduacao"},
+    "discente-licenciatura": {"nome": "Discente de Licenciatura", "termoPai": "discente-graduacao"},
+    "papeis-pesquisa": {"nome": "Papéis em Grupos e Projetos de Pesquisa"},
+    "coordenador-projeto-pesquisa": {"nome": "Coordenador de Projeto de Pesquisa", "termoPai": "papeis-pesquisa", "variantes": ["Coordenadora de Projeto de Pesquisa"]},
+    "pesquisador-associado": {"nome": "Pesquisador Associado", "termoPai": "papeis-pesquisa", "variantes": ["Pesquisadora Associada"]}
+  },
+  "entidades": {
+    "universidade-exemplo": {"tipo": "Instituicao", "nome": "Universidade Exemplo"},
+    "ufrrj": {"tipo": "Instituicao", "nome": "Universidade Federal Rural do Rio de Janeiro"},
+    "ice": {"tipo": "UnidadeAcademica", "nome": "Instituto de Ciências Exatas", "superior": "ufrrj"},
+    "computacao": {"tipo": "Departamento", "nome": "Departamento de Computação", "superior": "ice"},
+    "matematica": {"tipo": "Departamento", "nome": "Departamento de Matemática", "superior": "ice"},
+    "sistemas-de-informacao": {"tipo": "Curso", "nome": "Sistemas de Informação", "unidade": "ice"},
+    "licenciatura-matematica": {"tipo": "Curso", "nome": "Licenciatura em Matemática", "unidade": "ice"},
+    "web-semantica": {"tipo": "Area", "nome": "Web Semântica", "referencia": "https://www.wikidata.org/entity/Q54837"},
+    "engenharia-do-conhecimento": {"tipo": "Area", "nome": "Engenharia de Conhecimento"},
+    "dados-abertos": {"tipo": "Area", "nome": "Dados Abertos", "referencia": "https://www.wikidata.org/entity/Q309901"},
+    "inteligencia-artificial": {"tipo": "Area", "nome": "Inteligência Artificial", "referencia": "https://www.wikidata.org/entity/Q11660"},
+    "desenvolvimento-web": {"tipo": "Area", "nome": "Desenvolvimento Web"},
+    "oferta-web-semantica": {"tipo": "Disciplina", "nome": "Web Semântica"},
+    "banco-de-dados": {"tipo": "Disciplina", "nome": "Banco de Dados"},
+    "engenharia-de-software": {"tipo": "Disciplina", "nome": "Engenharia de Software"},
+    "modelagem-matematica": {"tipo": "Disciplina", "nome": "Modelagem Matemática"},
+    "projeto-dados-abertos": {"tipo": "Projeto", "pesquisa": true, "nome": "Projeto Exemplo de Dados Abertos", "descricao": "Integração e publicação de dados acadêmicos."},
+    "projeto-academico": {"tipo": "Projeto", "nome": "Projeto Acadêmico Exemplo", "descricao": "Protótipo de catálogo com dados reutilizáveis."},
+    "projeto-modelagem": {"tipo": "Projeto", "pesquisa": true, "nome": "Modelagem de Indicadores Abertos", "descricao": "Análise de indicadores públicos agregados."},
+    "sistemas-inteligentes": {"tipo": "GrupoPesquisa", "nome": "Grupo de Pesquisa em Sistemas Inteligentes"},
+    "modelagem-aberta": {"tipo": "GrupoPesquisa", "nome": "Grupo de Modelagem Aberta"},
+    "dados-conectados": {"tipo": "Publicacao", "nome": "Exemplo de publicação sobre dados conectados", "ano": 2024, "autores": ["ana-exemplo", "rafael-monteiro"]},
+    "representacao-conhecimento": {"tipo": "Publicacao", "nome": "Exemplo de estudo em representação do conhecimento", "ano": 2022, "autores": ["ana-exemplo"]},
+    "prototipo-catalogo": {"tipo": "TrabalhoAcademico", "nome": "Protótipo de aplicação para organização de dados acadêmicos", "ano": 2025, "autores": ["joao-exemplo"]},
+    "apresentacao-evento": {"tipo": "TrabalhoAcademico", "nome": "Apresentação de trabalho em evento universitário", "ano": 2025, "autores": ["joao-exemplo"]},
+    "indicadores-abertos": {"tipo": "Publicacao", "nome": "Modelos para indicadores abertos", "ano": 2025, "autores": ["rafael-monteiro", "beatriz-campos"]},
+    "painel-indicadores": {"tipo": "TrabalhoAcademico", "nome": "Painel de indicadores agregados", "ano": 2026, "autores": ["beatriz-campos"]}
+  },
+  "perfis": {
+    "ana-exemplo": {
+      "tipo": "Docente", "nome": "Ana da Silva", "cargo": "Professora Associada", "termoVinculo": "professor-associado",
+      "instituicao": "ufrrj", "unidade": "ice", "departamento": "computacao",
+      "descricao": "Atuo no ensino e na orientação de estudantes em Web Semântica, Engenharia de Conhecimento e Dados Abertos. Minha pesquisa envolve modelagem e interligação de dados acadêmicos.",
+      "formacoes": [{"titulo": "Doutorado em Ciência da Computação", "instituicao": "universidade-exemplo", "ano": 2018}, {"titulo": "Mestrado em Informática", "instituicao": "universidade-exemplo", "ano": 2012}, {"titulo": "Graduação em Sistemas de Informação", "instituicao": "universidade-exemplo", "ano": 2009}],
+      "areas": ["web-semantica", "engenharia-do-conhecimento", "dados-abertos"],
+      "disciplinas": ["oferta-web-semantica", "banco-de-dados", "engenharia-de-software"],
+      "projetos": ["projeto-dados-abertos"],
+      "papeisProjeto": {"projeto-dados-abertos": "coordenador-projeto-pesquisa"}, "grupos": ["sistemas-inteligentes"]
+    },
+    "rafael-monteiro": {
+      "tipo": "Docente", "nome": "Rafael Monteiro Duarte", "cargo": "Professor Adjunto", "termoVinculo": "professor-adjunto",
+      "instituicao": "ufrrj", "unidade": "ice", "departamento": "matematica",
+      "descricao": "Investigo modelos quantitativos para dados públicos e colaboro na publicação de conjuntos de dados acadêmicos.",
+      "formacoes": [{"titulo": "Doutorado em Matemática Aplicada", "instituicao": "universidade-exemplo", "ano": 2020}],
+      "areas": ["dados-abertos", "inteligencia-artificial"], "disciplinas": ["modelagem-matematica"],
+      "projetos": ["projeto-dados-abertos", "projeto-modelagem"],
+      "papeisProjeto": {"projeto-dados-abertos": "pesquisador-associado", "projeto-modelagem": "coordenador-projeto-pesquisa"}, "grupos": ["modelagem-aberta"]
+    },
+    "joao-exemplo": {
+      "tipo": "Discente", "nome": "João Pereira", "termoVinculo": "discente-bacharelado",
+      "instituicao": "ufrrj", "unidade": "ice", "curso": "sistemas-de-informacao", "ingresso": 2024,
+      "descricao": "Estudo Sistemas de Informação e me interesso por aplicações web, dados abertos e inteligência artificial. Colaboro com protótipos de catálogo de dados.",
+      "formacoes": [{"titulo": "Bacharelado em Sistemas de Informação (em andamento)", "instituicao": "ufrrj"}],
+      "areas": ["desenvolvimento-web", "dados-abertos", "inteligencia-artificial"],
+      "disciplinas": ["banco-de-dados"], "projetos": ["projeto-academico", "projeto-dados-abertos"], "grupos": ["sistemas-inteligentes"],
+      "atividades": ["Monitoria de Banco de Dados"]
+    },
+    "beatriz-campos": {
+      "tipo": "Discente", "nome": "Beatriz Campos Ribeiro", "termoVinculo": "discente-licenciatura",
+      "instituicao": "ufrrj", "unidade": "ice", "curso": "licenciatura-matematica", "ingresso": 2025,
+      "descricao": "Curso Licenciatura em Matemática e desenvolvo visualizações para analisar indicadores agregados de interesse público.",
+      "formacoes": [{"titulo": "Licenciatura em Matemática (em andamento)", "instituicao": "ufrrj"}],
+      "areas": ["dados-abertos"], "disciplinas": ["modelagem-matematica"], "projetos": ["projeto-modelagem"], "grupos": ["modelagem-aberta"]
+    }
+  }
+}

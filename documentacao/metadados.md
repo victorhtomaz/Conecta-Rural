@@ -2,6 +2,23 @@
 
 Define o conjunto padronizado de metadados para páginas web de perfil de membros da comunidade universitária da **Universidade Federal Rural do Rio de Janeiro (UFRRJ)**, com foco específico em **docentes** e **discentes**.
 
+## Metadados da demonstração RDF
+
+| Informação | Campo de origem | Representação no RDF |
+| --- | --- | --- |
+| Nome e apresentação | `nome`, `descricao` | `foaf:name`, `dct:description` |
+| Vínculo atual | `instituicao`, `unidade`, `departamento` ou `curso` | `ex:instituicao`, `ex:unidade`, `ex:departamento` ou `ex:cursa` |
+| Classificação do vínculo | `termoVinculo` | `ex:termoVinculo` → conceito do esquema institucional |
+| Áreas temáticas | `areas` | `ex:area` → conceito do esquema local de áreas |
+| Papel na participação | `papeisProjeto` | `ex:possuiParticipacao`, `ex:noProjeto`, `ex:papelNoProjeto` |
+| Título, ano e autoria da produção | `nome`, `ano`, `autores` | `dct:title`, `dct:issued`, `ex:autor` |
+| Data de atualização | `atualizacao` | `dct:modified` no conjunto de dados |
+
+A demonstração usa descritores temáticos locais em SKOS. As seções seguintes
+descrevem o modelo mais amplo, que inclui classificação CNPq e campos
+institucionais adicionais. As decisões de reutilização estão em
+[Vocabulários e decisões de reutilização](vocabularios.md).
+
 ---
 
 ## Tipologia de Metadados Utilizada

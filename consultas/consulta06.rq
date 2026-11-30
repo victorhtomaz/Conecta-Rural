@@ -1,0 +1,11 @@
+PREFIX ex: <ontologia.owl#>
+PREFIX id: <dados.ttl#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?pessoa ?unidade WHERE {
+  VALUES ?u { id:ice }
+  ?p foaf:name ?pessoa ; ex:unidade ?u .
+  ?u rdfs:label ?unidade .
+}
+ORDER BY ?pessoa
