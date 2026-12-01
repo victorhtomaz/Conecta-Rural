@@ -22,10 +22,11 @@ mostra as relações que o gerador produz a partir do catálogo atual.
 | `AreaConhecimento` | Aparece como `ex:Area`. `ex:area` liga a pessoa a um descritor temático do esquema SKOS local. |
 | `ParticipacaoProjeto` | A lista `projetos` gera `ex:participaProjeto`. Quando existe um papel em `papeisProjeto`, o gerador cria uma participação com `ex:noProjeto` e `ex:papelNoProjeto`. |
 | `ParticipacaoGrupo` | A lista `grupos` gera a relação direta `ex:participaGrupo`. |
+| `Disciplina` | Docentes ligam-se via `ex:leciona` e discentes podem registrar disciplinas cursadas/estudadas via `ex:estuda`. |
+| `papeisAcademicos` (atividades) | Atividades complementares de perfil (ex.: monitoria) são representadas no recorte por `ex:atividade` (`rdf:langString`). |
 | `ProducaoAcademica` | A obra aparece como `ex:Publicacao` ou `ex:TrabalhoAcademico` e aponta para os autores por `ex:autor`. |
 
-Histórico de vínculos, períodos de participação, orientações,
-mandatos e fomento pertencem ao modelo conceitual ampliado.
+Histórico de vínculos, períodos de participação, orientações, mandatos e fomento pertencem ao modelo conceitual ampliado (também ilustrado em [modelo_er_websemantica.jpg](modelo_er_websemantica.jpg) e formalizado no [esquema XSD](schema/perfis-academicos.xsd)).
 
 #### Exemplos de rastreabilidade
 

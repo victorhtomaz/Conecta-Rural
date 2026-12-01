@@ -8,7 +8,134 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../estilos.css">
   <link rel="alternate" type="text/turtle" title="Grafo de dados em Turtle" href="../../ontologia/dados.ttl">
-<link rel="canonical" href="http://localhost:8000/perfis/rafael-monteiro/"></head>
+  <link rel="canonical" href="https://victorhtomaz.github.io/Conecta-Rural/perfis/rafael-monteiro/">
+  <script type="application/ld+json">
+{
+  "@context": {
+    "ex": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl#",
+    "id": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@language": "pt-BR"
+  },
+  "@id": "id:rafael-monteiro",
+  "@type": "ex:Docente",
+  "foaf:name": "Rafael Monteiro Duarte",
+  "dcterms:description": "Investigo modelos quantitativos para dados públicos e colaboro na publicação de conjuntos de dados acadêmicos.",
+  "foaf:page": {
+    "@id": "https://victorhtomaz.github.io/Conecta-Rural/perfis/rafael-monteiro/"
+  },
+  "ex:instituicao": {
+    "@id": "id:ufrrj"
+  },
+  "ex:unidade": {
+    "@id": "id:ice"
+  },
+  "ex:departamento": {
+    "@id": "id:matematica"
+  },
+  "ex:cargo": "Professor Adjunto",
+  "ex:termoVinculo": {
+    "@id": "id:termo/professor-adjunto",
+    "skos:prefLabel": "Professor Adjunto"
+  },
+  "ex:area": [
+    {
+      "@id": "id:dados-abertos",
+      "rdfs:label": "Dados Abertos"
+    },
+    {
+      "@id": "id:inteligencia-artificial",
+      "rdfs:label": "Inteligência Artificial"
+    }
+  ],
+  "ex:leciona": [
+    {
+      "@id": "id:modelagem-matematica",
+      "rdfs:label": "Modelagem Matemática"
+    }
+  ],
+  "ex:participaProjeto": [
+    {
+      "@id": "id:projeto-dados-abertos",
+      "rdfs:label": "Projeto Exemplo de Dados Abertos"
+    },
+    {
+      "@id": "id:projeto-modelagem",
+      "rdfs:label": "Modelagem de Indicadores Abertos"
+    }
+  ],
+  "ex:participaGrupo": [
+    {
+      "@id": "id:modelagem-aberta",
+      "rdfs:label": "Grupo de Modelagem Aberta"
+    }
+  ],
+  "ex:possuiParticipacao": [
+    {
+      "@id": "id:participacao/rafael-monteiro/projeto-dados-abertos",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-dados-abertos"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/pesquisador-associado",
+        "skos:prefLabel": "Pesquisador Associado"
+      }
+    },
+    {
+      "@id": "id:participacao/rafael-monteiro/projeto-modelagem",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-modelagem"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/coordenador-projeto-pesquisa",
+        "skos:prefLabel": "Coordenador de Projeto de Pesquisa"
+      }
+    }
+  ],
+  "ex:formacao": [
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Doutorado em Matemática Aplicada",
+      "ex:instituicaoFormadora": {
+        "@id": "id:universidade-exemplo"
+      },
+      "ex:anoConclusao": {
+        "@value": "2020",
+        "@type": "xsd:gYear"
+      }
+    }
+  ],
+  "@reverse": {
+    "ex:autor": [
+      {
+        "@id": "id:indicadores-abertos",
+        "@type": "ex:Publicacao",
+        "dcterms:title": "Modelos para indicadores abertos",
+        "dcterms:issued": {
+          "@value": "2025",
+          "@type": "xsd:gYear"
+        }
+      },
+      {
+        "@id": "id:dados-conectados",
+        "@type": "ex:Publicacao",
+        "dcterms:title": "Exemplo de publicação sobre dados conectados",
+        "dcterms:issued": {
+          "@value": "2024",
+          "@type": "xsd:gYear"
+        }
+      }
+    ]
+  }
+}
+  </script>
+</head>
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -42,18 +169,19 @@
 </ul></section>
 
     <section class="card"><h2>Projetos</h2><ul class="clean-list">
-  <li>Projeto Exemplo de Dados Abertos · Integração e publicação de dados acadêmicos.</li>
-  <li>Modelagem de Indicadores Abertos · Análise de indicadores públicos agregados.</li>
-</ul></section>
-
+      <li>
+        <strong>Projeto Exemplo de Dados Abertos</strong> · Projeto de pesquisa · Papel: Pesquisador Associado<br>Integração e publicação de dados acadêmicos.      </li>
+      <li>
+        <strong>Modelagem de Indicadores Abertos</strong> · Projeto de pesquisa · Papel: Coordenador de Projeto de Pesquisa<br>Análise de indicadores públicos agregados.      </li>
+    </ul></section>
     <section class="card"><h2>Grupos de pesquisa</h2><ul class="clean-list">
   <li>Grupo de Modelagem Aberta</li>
 </ul></section>
 
     <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
-      <li><strong>Modelos para indicadores abertos</strong> (2025)<br>
+      <li><strong>Modelos para indicadores abertos</strong> (2025 · Publicação)<br>
 Rafael Monteiro Duarte, <a href="../beatriz-campos/">Beatriz Campos Ribeiro</a>      </li>
-      <li><strong>Exemplo de publicação sobre dados conectados</strong> (2024)<br>
+      <li><strong>Exemplo de publicação sobre dados conectados</strong> (2024 · Publicação)<br>
 <a href="../ana-exemplo/">Ana da Silva</a>, Rafael Monteiro Duarte      </li>
     </ul></section>
   </div>
@@ -64,24 +192,19 @@ Rafael Monteiro Duarte, <a href="../beatriz-campos/">Beatriz Campos Ribeiro</a> 
         <div><dt>Instituição</dt><dd>Universidade Federal Rural do Rio de Janeiro</dd></div>
         <div><dt>Unidade</dt><dd>Instituto de Ciências Exatas</dd></div>
         <div><dt>Departamento</dt><dd>Departamento de Matemática</dd></div>
+        <div><dt>Classificação</dt><dd><a href="../../ontologia/dados.ttl#termo/professor-adjunto">Professor Adjunto</a></dd></div>
       </dl>
     </section>
     <section class="card"><h2>Currículo acadêmico</h2><ul class="social-links">
 <li><a href="#formacao">Formação</a></li><li><a href="#producoes">Produções</a></li>    </ul></section>
     <section class="card">
-      <h2>Serviços de perfis acadêmicos</h2>
-      <ul class="social-links">
-        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-      </ul>
-    </section>
-    <section class="card">
       <h2>Dados do perfil</h2>
       <p class="note">URI da pessoa</p>
-      <a class="uri" href="../../ontologia/dados.ttl#rafael-monteiro">http://localhost:8000/ontologia/dados.ttl#rafael-monteiro</a>
+      <a class="uri" href="../../ontologia/dados.ttl#rafael-monteiro">https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#rafael-monteiro</a>
       <ul class="clean-list">
-        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a></li>
-        <li><a href="https://www.wikidata.org/entity/Q11660">Inteligência Artificial no Wikidata</a></li>
+        <li><a href="https://www.wikidata.org/entity/Q7834196">Universidade Federal Rural do Rio de Janeiro no Wikidata</a> (<code>owl:sameAs</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q11660">Inteligência Artificial no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
       </ul>
     </section>
   </aside>

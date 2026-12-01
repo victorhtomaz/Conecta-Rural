@@ -17,6 +17,7 @@ estava documentado com o comportamento do gerador e os dados produzidos.
 | Registrar as escolhas de FOAF, W3C ORG, Dublin Core e SKOS e representar os termos institucionais. | Pesquisa de vocabulários, metadados, ontologia e exportação dos termos de vínculo e dos papéis em projetos. |
 | Acrescentar à documentação o recorte que foi implementado. | Proposta, modelo conceitual e dicionário de dados. |
 | Preparar a publicação e os comandos para o avaliador reproduzir o trabalho. | Roteiro do GitHub Pages, teste sobre o Turtle baixado e instruções do README. |
+| Auditar a consistência entre ontologia, grafo RDF, catálogo JSON, HTML, consultas e documentação, e aplicar as correções planejadas. | `ontologia/modelo.ttl` (`org:FormalOrganization` e `rdfs:label`), `exemplos/perfis/catalogo.json` (`papeisProjeto` para discentes, SKOS e Wikidata `Q7834196`), `codigo-fonte/gerar.py` (`org:subOrganizationOf`, `owl:sameAs`, fontes dinâmicas e JSON-LD), templates HTML, `consultas/consulta04.rq`, documentação (`vocabularios.md`, `ontologia.md`, `metadados.md`, `dicionario-dados.md`, `modelo-conceitual.md`, `proposta/*`) e regeneração de `docs/` com a URL pública do GitHub Pages. |
 
 ## Verificações realizadas
 
@@ -29,11 +30,15 @@ estava documentado com o comportamento do gerador e os dados produzidos.
 - As seis consultas foram reexecutadas sobre o `dados.ttl` e seus
   resultados foram comparados com os CSVs. Foram verificados o
   projeto compartilhado e a publicação com coautor em branco.
-- O grafo foi conferido quanto às cinco áreas, aos 11 termos
-  institucionais, aos quatro vínculos classificados e aos três
-  registros de papel em projeto. Os dois papéis de Rafael foram
-  conferidos em seus respectivos projetos.
-- A geração local descrita no README foi testada com saída temporária.
+- O grafo foi conferido quanto às cinco áreas, aos 15 termos
+  institucionais, aos quatro vínculos classificados, aos seis
+  registros de papel em projeto (docentes e discentes) e às quatro
+  interligações externas no Wikidata (`owl:sameAs` na UFRRJ `Q7834196` e
+  `rdfs:seeAlso` nas áreas).
+- A geração publicada em `docs/` com a URL pública do GitHub Pages e a
+  geração local descrita no README foram validadas quanto à ausência de
+  URIs `localhost` em `docs/`, isomorfismo OWL/Turtle, aderência de
+  domínios/alcances e parsing dos blocos JSON-LD embutidos nos perfis.
 
 A responsabilidade pela revisão final do código, pela documentação
 entregue e pela interpretação dos resultados é do grupo.

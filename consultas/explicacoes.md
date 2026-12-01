@@ -45,12 +45,15 @@ A consulta procura instâncias de `ex:Docente` com a relação `ex:area` para Da
 | Projeto Exemplo de Dados Abertos | Rafael Monteiro Duarte | João Pereira |
 
 A consulta usa `ex:Docente` e `ex:Discente` para identificar os dois
-tipos de perfil. A propriedade `ex:participaProjeto` liga os dois à
-mesma URI, representada por `?pj`. O padrão `?pj a ex:ProjetoPesquisa`
-restringe a consulta aos projetos de pesquisa. `foaf:name` fornece os
-nomes das pessoas e `rdfs:label` fornece o nome do projeto.
-`FILTER(?d != ?s)` exige duas pessoas distintas. Cada linha representa
-um par de docente e discente no mesmo projeto de pesquisa.
+tipos de perfil. O caminho `ex:possuiParticipacao/ex:noProjeto` percorre
+a entidade associativa `ex:ParticipacaoProjeto` (que também registra o
+papel via `ex:papelNoProjeto`) e converge na mesma URI de projeto `?pj`
+(a relação direta `ex:participaProjeto` continua disponível no grafo
+como atalho). O padrão `?pj a ex:ProjetoPesquisa` restringe a consulta
+aos projetos de pesquisa. `foaf:name` fornece os nomes das pessoas e
+`rdfs:label` fornece o nome do projeto. `FILTER(?d != ?s)` exige duas
+pessoas distintas. Cada linha representa um par de docente e discente no
+mesmo projeto de pesquisa.
 
 ## 5. Quais publicações estão associadas a determinado docente e quem são seus coautores, quando essa informação estiver representada?
 

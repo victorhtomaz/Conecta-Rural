@@ -11,13 +11,12 @@ Define o conjunto padronizado de metadados para páginas web de perfil de membro
 | Classificação do vínculo | `termoVinculo` | `ex:termoVinculo` → conceito do esquema institucional |
 | Áreas temáticas | `areas` | `ex:area` → conceito do esquema local de áreas |
 | Papel na participação | `papeisProjeto` | `ex:possuiParticipacao`, `ex:noProjeto`, `ex:papelNoProjeto` |
+| Atividades complementares | `atividades` | `ex:atividade` (`rdf:langString`) |
 | Título, ano e autoria da produção | `nome`, `ano`, `autores` | `dct:title`, `dct:issued`, `ex:autor` |
-| Data de atualização | `atualizacao` | `dct:modified` no conjunto de dados |
+| Interligação externa (LOD) | `mesmoComo`, `referencia` | `owl:sameAs` (`id:ufrrj → wd:Q7834196`), `rdfs:seeAlso` (áreas no Wikidata) |
+| Proveniência, licença e atualização | `fontes`, `fontesInstitucionais`, `atualizacao` | `dct:source`, `rdfs:seeAlso`, `dct:license`, `dct:modified` em `dcat:Dataset` / `dcat:Distribution` |
 
-A demonstração usa descritores temáticos locais em SKOS. As seções seguintes
-descrevem o modelo mais amplo, que inclui classificação CNPq e campos
-institucionais adicionais. As decisões de reutilização estão em
-[Vocabulários e decisões de reutilização](vocabularios.md).
+A demonstração usa descritores temáticos locais em SKOS e embute metadados **JSON-LD** (`<script type="application/ld+json">`) em cada página de perfil, espelhando o grafo Turtle. As seções seguintes descrevem o modelo ampliado de referência, que inclui classificação CNPq e campos institucionais adicionais. As decisões de reutilização estão em [Vocabulários e decisões de reutilização](vocabularios.md).
 
 ---
 
@@ -216,4 +215,4 @@ A relação pedagógica e científica que une docentes e discentes é modelada p
 ### 2.7 Interoperabilidade Semântica e Conexão com o Mundo Exterior (*Linked Open Data*)
 * Páginas documentais na Web — como o endereço HTML do Currículo Lattes (`curriculoLattes`), páginas pessoais (`paginaPessoal`) e perfis externos (`perfisExternos`, como Google Scholar, ResearchGate, LinkedIn e GitHub) — conectam-se à `Pessoa` por propriedades de página ou associação documental (`foaf:page`, `foaf:homepage` e `rdfs:seeAlso`), e não por `owl:sameAs`, evitando afirmar incorretamente que um indivíduo físico é idêntico a um documento HTML.
 * Identificadores persistentes estruturados como `orcid` e `doi` são registrados como identificadores formais (`dcterms:identifier` / atributos dedicados) acompanhados de referências `rdfs:seeAlso` ou `foaf:page` (podendo utilizar `schema:sameAs` exclusivamente na camada JSON-LD voltada a buscadores web, quando aplicável).
-* O uso de **`owl:sameAs`** é reservado estritamente aos casos em que ambos os recursos denotam de forma inequívoca a **mesma entidade não informacional** em RDF (como a vinculação da instância institucional da `UFRRJ` à entidade correspondente na Wikidata `wd:Q7894375`), assegurando consistência lógica e aderência aos princípios de *Linked Open Data*.
+* O uso de **`owl:sameAs`** é reservado estritamente aos casos em que ambos os recursos denotam de forma inequívoca a **mesma entidade não informacional** em RDF (como a vinculação da instância institucional da `UFRRJ` à entidade correspondente na Wikidata `wd:Q7834196`), assegurando consistência lógica e aderência aos princípios de *Linked Open Data*.

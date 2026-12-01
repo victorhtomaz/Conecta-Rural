@@ -1,5 +1,5 @@
 {
-  "atualizacao": "2026-11-29",
+  "atualizacao": "2026-11-30",
   "fontes": [
     "Modelos fictícios de perfis fornecidos pelo professor Tiago Cruz de França para a disciplina de Web Semântica.",
     "Perfis e atividades complementares fictícios elaborados para a atividade."
@@ -9,21 +9,25 @@
     "https://institutos.ufrrj.br/ice/instituto/estrutura/"
   ],
   "termosInstitucionais": {
-    "docente": {"nome": "Docente"},
-    "docente-efetivo": {"nome": "Docente Efetivo", "termoPai": "docente"},
+    "docente": {"nome": "Docente", "variantes": ["Corpo Docente", "Docente do Magistério Superior"]},
+    "docente-efetivo": {"nome": "Docente Efetivo", "termoPai": "docente", "variantes": ["Docente do Quadro Permanente", "Professor Efetivo"]},
     "professor-associado": {"nome": "Professor Associado", "termoPai": "docente-efetivo", "variantes": ["Professora Associada"]},
     "professor-adjunto": {"nome": "Professor Adjunto", "termoPai": "docente-efetivo", "variantes": ["Professora Adjunta"]},
-    "discente": {"nome": "Discente", "variantes": ["Estudante"]},
+    "discente": {"nome": "Discente", "variantes": ["Corpo Discente", "Estudante"]},
     "discente-graduacao": {"nome": "Discente de Graduação", "termoPai": "discente", "variantes": ["Estudante de Graduação"]},
-    "discente-bacharelado": {"nome": "Discente de Bacharelado", "termoPai": "discente-graduacao"},
-    "discente-licenciatura": {"nome": "Discente de Licenciatura", "termoPai": "discente-graduacao"},
-    "papeis-pesquisa": {"nome": "Papéis em Grupos e Projetos de Pesquisa"},
+    "discente-bacharelado": {"nome": "Discente de Bacharelado", "termoPai": "discente-graduacao", "variantes": ["Estudante de Bacharelado"]},
+    "discente-licenciatura": {"nome": "Discente de Licenciatura", "termoPai": "discente-graduacao", "variantes": ["Estudante de Licenciatura"]},
+    "atuacao-pesquisa": {"nome": "Atuação em Pesquisa", "variantes": ["Atividades de Pesquisa"]},
+    "papeis-pesquisa": {"nome": "Papéis em Grupos e Projetos de Pesquisa", "termoPai": "atuacao-pesquisa", "variantes": ["Papéis em Pesquisa"]},
     "coordenador-projeto-pesquisa": {"nome": "Coordenador de Projeto de Pesquisa", "termoPai": "papeis-pesquisa", "variantes": ["Coordenadora de Projeto de Pesquisa"]},
-    "pesquisador-associado": {"nome": "Pesquisador Associado", "termoPai": "papeis-pesquisa", "variantes": ["Pesquisadora Associada"]}
+    "pesquisador-associado": {"nome": "Pesquisador Associado", "termoPai": "papeis-pesquisa", "variantes": ["Pesquisadora Associada", "Pesquisador Integrante"]},
+    "voluntario-iniciacao-cientifica": {"nome": "Voluntário de Iniciação Científica", "termoPai": "papeis-pesquisa", "variantes": ["Estudante Voluntário de Pesquisa", "Voluntária de Iniciação Científica"]},
+    "bolsista-pesquisa": {"nome": "Bolsista de Pesquisa", "termoPai": "atuacao-pesquisa", "variantes": ["Bolsista de Projeto de Pesquisa"]},
+    "bolsista-iniciacao-cientifica": {"nome": "Bolsista de Iniciação Científica", "termoPai": "bolsista-pesquisa", "variantes": ["Bolsista IC"]}
   },
   "entidades": {
     "universidade-exemplo": {"tipo": "Instituicao", "nome": "Universidade Exemplo"},
-    "ufrrj": {"tipo": "Instituicao", "nome": "Universidade Federal Rural do Rio de Janeiro"},
+    "ufrrj": {"tipo": "Instituicao", "nome": "Universidade Federal Rural do Rio de Janeiro", "mesmoComo": "https://www.wikidata.org/entity/Q7834196"},
     "ice": {"tipo": "UnidadeAcademica", "nome": "Instituto de Ciências Exatas", "superior": "ufrrj"},
     "computacao": {"tipo": "Departamento", "nome": "Departamento de Computação", "superior": "ice"},
     "matematica": {"tipo": "Departamento", "nome": "Departamento de Matemática", "superior": "ice"},
@@ -76,7 +80,9 @@
       "descricao": "Estudo Sistemas de Informação e me interesso por aplicações web, dados abertos e inteligência artificial. Colaboro com protótipos de catálogo de dados.",
       "formacoes": [{"titulo": "Bacharelado em Sistemas de Informação (em andamento)", "instituicao": "ufrrj"}],
       "areas": ["desenvolvimento-web", "dados-abertos", "inteligencia-artificial"],
-      "disciplinas": ["banco-de-dados"], "projetos": ["projeto-academico", "projeto-dados-abertos"], "grupos": ["sistemas-inteligentes"],
+      "disciplinas": ["banco-de-dados"], "projetos": ["projeto-academico", "projeto-dados-abertos"],
+      "papeisProjeto": {"projeto-academico": "voluntario-iniciacao-cientifica", "projeto-dados-abertos": "bolsista-iniciacao-cientifica"},
+      "grupos": ["sistemas-inteligentes"],
       "atividades": ["Monitoria de Banco de Dados"]
     },
     "beatriz-campos": {
@@ -84,7 +90,9 @@
       "instituicao": "ufrrj", "unidade": "ice", "curso": "licenciatura-matematica", "ingresso": 2025,
       "descricao": "Curso Licenciatura em Matemática e desenvolvo visualizações para analisar indicadores agregados de interesse público.",
       "formacoes": [{"titulo": "Licenciatura em Matemática (em andamento)", "instituicao": "ufrrj"}],
-      "areas": ["dados-abertos"], "disciplinas": ["modelagem-matematica"], "projetos": ["projeto-modelagem"], "grupos": ["modelagem-aberta"]
+      "areas": ["dados-abertos"], "disciplinas": ["modelagem-matematica"], "projetos": ["projeto-modelagem"],
+      "papeisProjeto": {"projeto-modelagem": "bolsista-iniciacao-cientifica"},
+      "grupos": ["modelagem-aberta"]
     }
   }
 }

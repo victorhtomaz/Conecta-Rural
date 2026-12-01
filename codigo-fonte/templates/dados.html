@@ -12,14 +12,21 @@
     <li><a href="ontologia.ttl">Ontologia OWL em Turtle</a></li>
     <li><a href="ontologia.owl">Ontologia OWL em RDF/XML</a></li>
   </ul>
-  <p>Fonte dos perfis: exemplos fictícios do professor e exemplos complementares do projeto.</p>
   <p>Dados sob <a href="{{ licenca }}">CC BY 4.0</a> · Atualização em <time datetime="{{ catalogo.atualizacao }}">{{ catalogo.atualizacao.split('-')|reverse|join('/') }}</time></p>
+  <h3>Fontes dos dados</h3>
+  <ul class="clean-list">
+    {% for fonte in catalogo.fontes %}<li>{{ fonte }}</li>{% endfor %}
+    {% for url in catalogo.get('fontesInstitucionais', []) %}<li>Referência institucional: <a href="{{ url }}">{{ url }}</a></li>{% endfor %}
+  </ul>
 </section>
 <section class="card">
   <h2>Referências no Wikidata</h2>
   <ul class="clean-list">
+    {% for chave, item in catalogo.entidades.items() if item.get('mesmoComo') %}
+    <li><a href="dados.ttl#{{ chave }}">{{ item.nome }} no grafo</a> · <a href="{{ item.mesmoComo }}">{{ item.nome }} no Wikidata</a> (<code>owl:sameAs</code>)</li>
+    {% endfor %}
     {% for chave, item in catalogo.entidades.items() if item.get('referencia') %}
-    <li><a href="dados.ttl#{{ chave }}">{{ item.nome }} no grafo</a> · <a href="{{ item.referencia }}">{{ item.nome }} no Wikidata</a></li>
+    <li><a href="dados.ttl#{{ chave }}">{{ item.nome }} no grafo</a> · <a href="{{ item.referencia }}">{{ item.nome }} no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
     {% endfor %}
   </ul>
 </section>

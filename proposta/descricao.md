@@ -19,11 +19,13 @@ em duas seções. O gerador Python lê `catalogo.json` e usa Jinja2 para
 gerar as páginas HTML. A mesma execução gera a ontologia OWL, o grafo
 Turtle e os resultados das seis consultas SPARQL.
 
-Cada perfil leva à sua URI no grafo. As publicações com coautores
-cadastrados também oferecem links para os respectivos perfis. Os
-termos de vínculo e os papéis em projetos são representados no RDF
-com conceitos SKOS. Busca, filtros dinâmicos e JSON-LD pertencem ao
-escopo descrito na proposta original.
+Cada perfil leva à sua URI no grafo e embute metadados estruturados em
+**JSON-LD** (`<script type="application/ld+json">`). As publicações com
+coautores cadastrados também oferecem links para os respectivos perfis.
+Os termos de vínculo e os papéis em projetos (para docentes e discentes)
+são representados no RDF com conceitos SKOS e exibidos nas páginas HTML.
+Busca e filtros dinâmicos client-side pertencem ao escopo ampliado
+descrito na proposta original.
 
 ### Justificativa dos campos principais
 

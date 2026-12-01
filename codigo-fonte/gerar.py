@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from rdflib import BNode, Graph, Literal, Namespace, URIRef, __version__
-from rdflib.namespace import DCTERMS, FOAF, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCTERMS, FOAF, OWL, RDF, RDFS, SKOS, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(__file__).resolve().parent
@@ -35,6 +35,13 @@ def validar(catalogo):
         }:
             raise ValueError(f"Identificador inválido ou reservado: {chave}")
     date.fromisoformat(catalogo["atualizacao"])
+    fontes = catalogo.get("fontes", [])
+    if not fontes or not all(isinstance(f, str) and f.strip() for f in fontes):
+        raise ValueError("Campo fontes deve conter ao menos uma fonte textual válida.")
+    for url in catalogo.get("fontesInstitucionais", []):
+        partes_url = urlsplit(url)
+        if not partes_url.hostname or partes_url.scheme != "https":
+            raise ValueError(f"Fonte institucional deve usar HTTPS: {url}")
     for chave, termo in termos.items():
         if "termoPai" in termo and termo["termoPai"] not in termos:
             raise ValueError(f"Termo pai inválido em {chave}.")
@@ -61,6 +68,10 @@ def validar(catalogo):
             tipo != "Area" or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", entidade["referencia"])
         ):
             raise ValueError(f"Referência temática inválida em {chave}.")
+        if "mesmoComo" in entidade and (
+            tipo != "Instituicao" or not re.fullmatch(r"https://www\.wikidata\.org/entity/Q[1-9][0-9]*", entidade["mesmoComo"])
+        ):
+            raise ValueError(f"Referência de identidade inválida em {chave}.")
 
     for chave, perfil in perfis.items():
         if "termoVinculo" in perfil and perfil["termoVinculo"] not in termos:
@@ -102,7 +113,7 @@ def gerar_grafo(catalogo, base):
     ontologia = URIRef(base + "ontologia/ontologia.owl")
     ids = Namespace(str(documento) + "#")
     ex = Namespace(str(ontologia) + "#")
-    for prefixo, ns in [("ex", ex), ("id", ids), ("org", ORG), ("dcat", DCAT)]:
+    for prefixo, ns in [("ex", ex), ("id", ids), ("org", ORG), ("dcat", DCAT), ("owl", OWL)]:
         graf.bind(prefixo, ns)
 
     conjunto, distribuicao = ids["catalogo"], ids["turtle"]
@@ -110,7 +121,10 @@ def gerar_grafo(catalogo, base):
     graf.add((conjunto, DCTERMS.title, texto("Diretório acadêmico demonstrativo")))
     graf.add((conjunto, DCTERMS.description, texto("Perfis, vínculos e produções acadêmicas fictícios.")))
     graf.add((conjunto, DCTERMS.modified, Literal(catalogo["atualizacao"], datatype=XSD.date)))
-    graf.add((conjunto, DCTERMS.source, texto("Exemplos fictícios do professor e exemplos complementares elaborados para a atividade.")))
+    for fonte in catalogo["fontes"]:
+        graf.add((conjunto, DCTERMS.source, texto(fonte)))
+    for url in catalogo.get("fontesInstitucionais", []):
+        graf.add((conjunto, RDFS.seeAlso, URIRef(url)))
     graf.add((conjunto, DCAT.distribution, distribuicao))
     graf.add((distribuicao, RDF.type, DCAT.Distribution))
     graf.add((distribuicao, DCAT.downloadURL, documento))
@@ -148,13 +162,17 @@ def gerar_grafo(catalogo, base):
         if "descricao" in entidade:
             graf.add((sujeito, DCTERMS.description, texto(entidade["descricao"])))
         if "superior" in entidade:
-            graf.add((sujeito, ORG.unitOf, ids[entidade["superior"]]))
+            predicado_org = ORG.unitOf if tipo == "UnidadeAcademica" else ORG.subOrganizationOf
+            graf.add((sujeito, predicado_org, ids[entidade["superior"]]))
+        if "mesmoComo" in entidade:
+            graf.add((sujeito, OWL.sameAs, URIRef(entidade["mesmoComo"])))
         if tipo == "Curso":
             graf.add((sujeito, ex.unidadeDoCurso, ids[entidade["unidade"]]))
         if tipo == "Area":
             graf.add((sujeito, RDF.type, SKOS.Concept))
             graf.add((sujeito, SKOS.prefLabel, texto(entidade["nome"])))
             graf.add((sujeito, SKOS.inScheme, ids["esquema-areas"]))
+            graf.add((ids["esquema-areas"], SKOS.hasTopConcept, sujeito))
             if "referencia" in entidade:
                 graf.add((sujeito, RDFS.seeAlso, URIRef(entidade["referencia"])))
         if tipo in PRODUCTIONS:
@@ -210,23 +228,104 @@ def gerar_grafo(catalogo, base):
     return graf
 
 
+def gerar_jsonld(chave, perfil, entidades, termos, producoes, base):
+    docente = perfil["tipo"] == "Docente"
+    dados_uri = base + "ontologia/dados.ttl#"
+    contexto = {
+        "ex": base + "ontologia/ontologia.owl#",
+        "id": dados_uri,
+        "foaf": str(FOAF),
+        "dcterms": str(DCTERMS),
+        "rdfs": str(RDFS),
+        "skos": str(SKOS),
+        "xsd": str(XSD),
+        "@language": "pt-BR",
+    }
+    paginas = [{"@id": base + f"perfis/{chave}/"}] + [{"@id": link["url"]} for link in perfil.get("links", [])]
+    doc = {
+        "@context": contexto,
+        "@id": f"id:{chave}",
+        "@type": f"ex:{perfil['tipo']}",
+        "foaf:name": perfil["nome"],
+        "dcterms:description": perfil["descricao"],
+        "foaf:page": paginas[0] if len(paginas) == 1 else paginas,
+        "ex:instituicao": {"@id": f"id:{perfil['instituicao']}"},
+        "ex:unidade": {"@id": f"id:{perfil['unidade']}"},
+    }
+    if docente:
+        doc["ex:departamento"] = {"@id": f"id:{perfil['departamento']}"}
+        doc["ex:cargo"] = perfil["cargo"]
+    else:
+        doc["ex:cursa"] = {"@id": f"id:{perfil['curso']}"}
+        doc["ex:ingresso"] = {"@value": str(perfil["ingresso"]), "@type": "xsd:gYear"}
+    if "termoVinculo" in perfil:
+        termo = perfil["termoVinculo"]
+        doc["ex:termoVinculo"] = {"@id": f"id:termo/{termo}", "skos:prefLabel": termos[termo]["nome"]}
+    for campo, pred in [("areas", "ex:area"), ("disciplinas", "ex:leciona" if docente else "ex:estuda"),
+                        ("projetos", "ex:participaProjeto"), ("grupos", "ex:participaGrupo")]:
+        refs = perfil.get(campo, [])
+        if refs:
+            doc[pred] = [{"@id": f"id:{ref}", "rdfs:label": entidades[ref]["nome"]} for ref in refs]
+    papeis = perfil.get("papeisProjeto", {})
+    if papeis:
+        doc["ex:possuiParticipacao"] = [
+            {
+                "@id": f"id:participacao/{chave}/{projeto}",
+                "@type": "ex:ParticipacaoProjeto",
+                "ex:noProjeto": {"@id": f"id:{projeto}"},
+                "ex:papelNoProjeto": {"@id": f"id:termo/{papel}", "skos:prefLabel": termos[papel]["nome"]},
+            }
+            for projeto, papel in papeis.items()
+        ]
+    if perfil.get("formacoes"):
+        doc["ex:formacao"] = [
+            {
+                "@type": "ex:Formacao",
+                "rdfs:label": f["titulo"],
+                "ex:instituicaoFormadora": {"@id": f"id:{f['instituicao']}"},
+                **({"ex:anoConclusao": {"@value": str(f["ano"]), "@type": "xsd:gYear"}} if "ano" in f else {}),
+            }
+            for f in perfil["formacoes"]
+        ]
+    if perfil.get("atividades"):
+        doc["ex:atividade"] = perfil["atividades"]
+    if producoes:
+        doc["@reverse"] = {
+            "ex:autor": [
+                {
+                    "@id": f"id:{item['chave']}",
+                    "@type": f"ex:{item['tipo']}",
+                    "dcterms:title": item["nome"],
+                    "dcterms:issued": {"@value": str(item["ano"]), "@type": "xsd:gYear"},
+                }
+                for item in producoes
+            ]
+        }
+    return json.dumps(doc, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
 def gerar_html(catalogo, pasta, base):
     env = Environment(loader=FileSystemLoader(SOURCE / "templates"), undefined=StrictUndefined,
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
     entidades, perfis = catalogo["entidades"], catalogo["perfis"]
+    termos = catalogo.get("termosInstitucionais", {})
     (pasta / "index.html").write_text(env.get_template("index.html").render(
         base=base, perfis=perfis, entidades=entidades, raiz="./"), encoding="utf-8")
     template = env.get_template("perfil.html")
     for chave, perfil in perfis.items():
         destino = pasta / "perfis" / chave
         destino.mkdir(parents=True, exist_ok=True)
-        producoes = sorted((e for e in entidades.values() if chave in e.get("autores", [])),
-                           key=lambda e: (-e["ano"], e["nome"]))
+        producoes = sorted(
+            ({"chave": k, **e} for k, e in entidades.items() if chave in e.get("autores", [])),
+            key=lambda e: (-e["ano"], e["nome"]),
+        )
         uri = base + f"ontologia/dados.ttl#{chave}"
         iniciais = perfil["nome"].split()
+        jsonld = gerar_jsonld(chave, perfil, entidades, termos, producoes, base)
         (destino / "index.html").write_text(template.render(
             base=base, raiz="../../", chave=chave, perfil=perfil, entidades=entidades, perfis=perfis,
-            producoes=producoes, uri=uri, iniciais=iniciais[0][0] + iniciais[-1][0]), encoding="utf-8")
+            termos=termos, producoes=producoes, uri=uri, jsonld=jsonld,
+            iniciais=iniciais[0][0] + iniciais[-1][0]), encoding="utf-8")
 
     template = env.get_template("dados.html")
     (pasta / "ontologia" / "index.html").write_text(template.render(

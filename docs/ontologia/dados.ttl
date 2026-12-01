@@ -1,76 +1,68 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ex: <http://localhost:8000/ontologia/ontologia.owl#> .
+@prefix ex: <https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix id: <http://localhost:8000/ontologia/dados.ttl#> .
+@prefix id: <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#> .
 @prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 id:apresentacao-evento a ex:TrabalhoAcademico ;
     rdfs:label "Apresentação de trabalho em evento universitário"@pt-BR ;
-    ex:autor id:joao-exemplo ;
     dcterms:issued "2025"^^xsd:gYear ;
-    dcterms:title "Apresentação de trabalho em evento universitário"@pt-BR .
+    dcterms:title "Apresentação de trabalho em evento universitário"@pt-BR ;
+    ex:autor id:joao-exemplo .
 
 id:catalogo a dcat:Dataset ;
     dcterms:description "Perfis, vínculos e produções acadêmicas fictícios."@pt-BR ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
-    dcterms:source "Exemplos fictícios do professor e exemplos complementares elaborados para a atividade."@pt-BR ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:source "Modelos fictícios de perfis fornecidos pelo professor Tiago Cruz de França para a disciplina de Web Semântica."@pt-BR,
+        "Perfis e atividades complementares fictícios elaborados para a atividade."@pt-BR ;
     dcterms:title "Diretório acadêmico demonstrativo"@pt-BR ;
+    rdfs:seeAlso <https://institutos.ufrrj.br/ice/conhece-as-ofertas-do-instituto-de-ciencias-exatas/>,
+        <https://institutos.ufrrj.br/ice/instituto/estrutura/> ;
     dcat:distribution id:turtle .
 
 id:dados-conectados a ex:Publicacao ;
     rdfs:label "Exemplo de publicação sobre dados conectados"@pt-BR ;
-    ex:autor id:ana-exemplo,
-        id:rafael-monteiro ;
     dcterms:issued "2024"^^xsd:gYear ;
-    dcterms:title "Exemplo de publicação sobre dados conectados"@pt-BR .
+    dcterms:title "Exemplo de publicação sobre dados conectados"@pt-BR ;
+    ex:autor id:ana-exemplo,
+        id:rafael-monteiro .
 
 id:indicadores-abertos a ex:Publicacao ;
     rdfs:label "Modelos para indicadores abertos"@pt-BR ;
-    ex:autor id:beatriz-campos,
-        id:rafael-monteiro ;
     dcterms:issued "2025"^^xsd:gYear ;
-    dcterms:title "Modelos para indicadores abertos"@pt-BR .
+    dcterms:title "Modelos para indicadores abertos"@pt-BR ;
+    ex:autor id:beatriz-campos,
+        id:rafael-monteiro .
 
 id:painel-indicadores a ex:TrabalhoAcademico ;
     rdfs:label "Painel de indicadores agregados"@pt-BR ;
-    ex:autor id:beatriz-campos ;
     dcterms:issued "2026"^^xsd:gYear ;
-    dcterms:title "Painel de indicadores agregados"@pt-BR .
+    dcterms:title "Painel de indicadores agregados"@pt-BR ;
+    ex:autor id:beatriz-campos .
 
 id:prototipo-catalogo a ex:TrabalhoAcademico ;
     rdfs:label "Protótipo de aplicação para organização de dados acadêmicos"@pt-BR ;
-    ex:autor id:joao-exemplo ;
     dcterms:issued "2025"^^xsd:gYear ;
-    dcterms:title "Protótipo de aplicação para organização de dados acadêmicos"@pt-BR .
+    dcterms:title "Protótipo de aplicação para organização de dados acadêmicos"@pt-BR ;
+    ex:autor id:joao-exemplo .
 
 id:representacao-conhecimento a ex:Publicacao ;
     rdfs:label "Exemplo de estudo em representação do conhecimento"@pt-BR ;
-    ex:autor id:ana-exemplo ;
     dcterms:issued "2022"^^xsd:gYear ;
-    dcterms:title "Exemplo de estudo em representação do conhecimento"@pt-BR .
+    dcterms:title "Exemplo de estudo em representação do conhecimento"@pt-BR ;
+    ex:autor id:ana-exemplo .
 
 id:computacao a ex:Departamento ;
     rdfs:label "Departamento de Computação"@pt-BR ;
-    org:unitOf id:ice .
-
-id:desenvolvimento-web a ex:Area,
-        skos:Concept ;
-    rdfs:label "Desenvolvimento Web"@pt-BR ;
-    skos:inScheme id:esquema-areas ;
-    skos:prefLabel "Desenvolvimento Web"@pt-BR .
+    org:subOrganizationOf id:ice .
 
 id:engenharia-de-software a ex:Disciplina ;
     rdfs:label "Engenharia de Software"@pt-BR .
-
-id:engenharia-do-conhecimento a ex:Area,
-        skos:Concept ;
-    rdfs:label "Engenharia de Conhecimento"@pt-BR ;
-    skos:inScheme id:esquema-areas ;
-    skos:prefLabel "Engenharia de Conhecimento"@pt-BR .
 
 id:licenciatura-matematica a ex:Curso ;
     rdfs:label "Licenciatura em Matemática"@pt-BR ;
@@ -78,93 +70,115 @@ id:licenciatura-matematica a ex:Curso ;
 
 id:matematica a ex:Departamento ;
     rdfs:label "Departamento de Matemática"@pt-BR ;
-    org:unitOf id:ice .
+    org:subOrganizationOf id:ice .
 
 id:oferta-web-semantica a ex:Disciplina ;
     rdfs:label "Web Semântica"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#participacao/ana-exemplo/projeto-dados-abertos> a ex:ParticipacaoProjeto ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/ana-exemplo/projeto-dados-abertos> a ex:ParticipacaoProjeto ;
     ex:noProjeto id:projeto-dados-abertos ;
-    ex:papelNoProjeto <http://localhost:8000/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> .
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> .
 
-<http://localhost:8000/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-dados-abertos> a ex:ParticipacaoProjeto ;
-    ex:noProjeto id:projeto-dados-abertos ;
-    ex:papelNoProjeto <http://localhost:8000/ontologia/dados.ttl#termo/pesquisador-associado> .
-
-<http://localhost:8000/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-modelagem> a ex:ParticipacaoProjeto ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/beatriz-campos/projeto-modelagem> a ex:ParticipacaoProjeto ;
     ex:noProjeto id:projeto-modelagem ;
-    ex:papelNoProjeto <http://localhost:8000/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> .
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/bolsista-iniciacao-cientifica> .
 
-id:projeto-academico a ex:Projeto ;
-    rdfs:label "Projeto Acadêmico Exemplo"@pt-BR ;
-    dcterms:description "Protótipo de catálogo com dados reutilizáveis."@pt-BR .
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/joao-exemplo/projeto-academico> a ex:ParticipacaoProjeto ;
+    ex:noProjeto id:projeto-academico ;
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/voluntario-iniciacao-cientifica> .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/joao-exemplo/projeto-dados-abertos> a ex:ParticipacaoProjeto ;
+    ex:noProjeto id:projeto-dados-abertos ;
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/bolsista-iniciacao-cientifica> .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-dados-abertos> a ex:ParticipacaoProjeto ;
+    ex:noProjeto id:projeto-dados-abertos ;
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/pesquisador-associado> .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-modelagem> a ex:ParticipacaoProjeto ;
+    ex:noProjeto id:projeto-modelagem ;
+    ex:papelNoProjeto <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> .
 
 id:sistemas-de-informacao a ex:Curso ;
     rdfs:label "Sistemas de Informação"@pt-BR ;
     ex:unidadeDoCurso id:ice .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/discente-bacharelado> a skos:Concept ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/discente-graduacao> ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/bolsista-pesquisa> a skos:Concept ;
+    skos:altLabel "Bolsista de Projeto de Pesquisa"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/atuacao-pesquisa> ;
+    skos:inScheme id:esquema-termos-institucionais ;
+    skos:prefLabel "Bolsista de Pesquisa"@pt-BR .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-bacharelado> a skos:Concept ;
+    skos:altLabel "Estudante de Bacharelado"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-graduacao> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Discente de Bacharelado"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/discente-licenciatura> a skos:Concept ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/discente-graduacao> ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-licenciatura> a skos:Concept ;
+    skos:altLabel "Estudante de Licenciatura"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-graduacao> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Discente de Licenciatura"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/pesquisador-associado> a skos:Concept ;
-    skos:altLabel "Pesquisadora Associada"@pt-BR ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/papeis-pesquisa> ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/pesquisador-associado> a skos:Concept ;
+    skos:altLabel "Pesquisador Integrante"@pt-BR,
+        "Pesquisadora Associada"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/papeis-pesquisa> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Pesquisador Associado"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/professor-adjunto> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/professor-adjunto> a skos:Concept ;
     skos:altLabel "Professora Adjunta"@pt-BR ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/docente-efetivo> ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente-efetivo> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Professor Adjunto"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/professor-associado> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/professor-associado> a skos:Concept ;
     skos:altLabel "Professora Associada"@pt-BR ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/docente-efetivo> ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente-efetivo> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Professor Associado"@pt-BR .
 
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/voluntario-iniciacao-cientifica> a skos:Concept ;
+    skos:altLabel "Estudante Voluntário de Pesquisa"@pt-BR,
+        "Voluntária de Iniciação Científica"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/papeis-pesquisa> ;
+    skos:inScheme id:esquema-termos-institucionais ;
+    skos:prefLabel "Voluntário de Iniciação Científica"@pt-BR .
+
 id:turtle a dcat:Distribution ;
-    dcterms:conformsTo <http://localhost:8000/ontologia/ontologia.owl> ;
+    dcterms:conformsTo <https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcat:downloadURL <http://localhost:8000/ontologia/dados.ttl> ;
+    dcat:downloadURL <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 
-id:web-semantica a ex:Area,
-        skos:Concept ;
-    rdfs:label "Web Semântica"@pt-BR ;
-    rdfs:seeAlso <https://www.wikidata.org/entity/Q54837> ;
-    skos:inScheme id:esquema-areas ;
-    skos:prefLabel "Web Semântica"@pt-BR .
-
-<http://localhost:8000/perfis/ana-exemplo/> a foaf:Document ;
+<https://victorhtomaz.github.io/Conecta-Rural/perfis/ana-exemplo/> a foaf:Document ;
     foaf:primaryTopic id:ana-exemplo .
 
-<http://localhost:8000/perfis/beatriz-campos/> a foaf:Document ;
+<https://victorhtomaz.github.io/Conecta-Rural/perfis/beatriz-campos/> a foaf:Document ;
     foaf:primaryTopic id:beatriz-campos .
 
-<http://localhost:8000/perfis/joao-exemplo/> a foaf:Document ;
+<https://victorhtomaz.github.io/Conecta-Rural/perfis/joao-exemplo/> a foaf:Document ;
     foaf:primaryTopic id:joao-exemplo .
 
-<http://localhost:8000/perfis/rafael-monteiro/> a foaf:Document ;
+<https://victorhtomaz.github.io/Conecta-Rural/perfis/rafael-monteiro/> a foaf:Document ;
     foaf:primaryTopic id:rafael-monteiro .
 
 id:banco-de-dados a ex:Disciplina ;
     rdfs:label "Banco de Dados"@pt-BR .
 
-id:inteligencia-artificial a ex:Area,
-        skos:Concept ;
-    rdfs:label "Inteligência Artificial"@pt-BR ;
-    rdfs:seeAlso <https://www.wikidata.org/entity/Q11660> ;
+id:desenvolvimento-web a skos:Concept,
+        ex:Area ;
+    rdfs:label "Desenvolvimento Web"@pt-BR ;
     skos:inScheme id:esquema-areas ;
-    skos:prefLabel "Inteligência Artificial"@pt-BR .
+    skos:prefLabel "Desenvolvimento Web"@pt-BR .
+
+id:engenharia-do-conhecimento a skos:Concept,
+        ex:Area ;
+    rdfs:label "Engenharia de Conhecimento"@pt-BR ;
+    skos:inScheme id:esquema-areas ;
+    skos:prefLabel "Engenharia de Conhecimento"@pt-BR .
 
 id:modelagem-aberta a ex:GrupoPesquisa ;
     rdfs:label "Grupo de Modelagem Aberta"@pt-BR .
@@ -172,36 +186,61 @@ id:modelagem-aberta a ex:GrupoPesquisa ;
 id:modelagem-matematica a ex:Disciplina ;
     rdfs:label "Modelagem Matemática"@pt-BR .
 
+id:projeto-academico a ex:Projeto ;
+    rdfs:label "Projeto Acadêmico Exemplo"@pt-BR ;
+    dcterms:description "Protótipo de catálogo com dados reutilizáveis."@pt-BR .
+
 id:sistemas-inteligentes a ex:GrupoPesquisa ;
     rdfs:label "Grupo de Pesquisa em Sistemas Inteligentes"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/bolsista-iniciacao-cientifica> a skos:Concept ;
+    skos:altLabel "Bolsista IC"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/bolsista-pesquisa> ;
+    skos:inScheme id:esquema-termos-institucionais ;
+    skos:prefLabel "Bolsista de Iniciação Científica"@pt-BR .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/coordenador-projeto-pesquisa> a skos:Concept ;
     skos:altLabel "Coordenadora de Projeto de Pesquisa"@pt-BR ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/papeis-pesquisa> ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/papeis-pesquisa> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Coordenador de Projeto de Pesquisa"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/discente> a skos:Concept ;
-    skos:altLabel "Estudante"@pt-BR ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente> a skos:Concept ;
+    skos:altLabel "Corpo Discente"@pt-BR,
+        "Estudante"@pt-BR ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Discente"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/discente-graduacao> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-graduacao> a skos:Concept ;
     skos:altLabel "Estudante de Graduação"@pt-BR ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/discente> ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Discente de Graduação"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/docente> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente> a skos:Concept ;
+    skos:altLabel "Corpo Docente"@pt-BR,
+        "Docente do Magistério Superior"@pt-BR ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Docente"@pt-BR .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/docente-efetivo> a skos:Concept ;
-    skos:broader <http://localhost:8000/ontologia/dados.ttl#termo/docente> ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente-efetivo> a skos:Concept ;
+    skos:altLabel "Docente do Quadro Permanente"@pt-BR,
+        "Professor Efetivo"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Docente Efetivo"@pt-BR .
 
+id:web-semantica a skos:Concept,
+        ex:Area ;
+    rdfs:label "Web Semântica"@pt-BR ;
+    rdfs:seeAlso <https://www.wikidata.org/entity/Q54837> ;
+    skos:inScheme id:esquema-areas ;
+    skos:prefLabel "Web Semântica"@pt-BR .
+
 id:ana-exemplo a ex:Docente ;
+    dcterms:description "Atuo no ensino e na orientação de estudantes em Web Semântica, Engenharia de Conhecimento e Dados Abertos. Minha pesquisa envolve modelagem e interligação de dados acadêmicos."@pt-BR ;
+    foaf:name "Ana da Silva"@pt-BR ;
+    foaf:page <https://victorhtomaz.github.io/Conecta-Rural/perfis/ana-exemplo/> ;
     ex:area id:dados-abertos,
         id:engenharia-do-conhecimento,
         id:web-semantica ;
@@ -212,12 +251,12 @@ id:ana-exemplo a ex:Docente ;
             ex:anoConclusao "2012"^^xsd:gYear ;
             ex:instituicaoFormadora id:universidade-exemplo ],
         [ a ex:Formacao ;
-            rdfs:label "Graduação em Sistemas de Informação"@pt-BR ;
-            ex:anoConclusao "2009"^^xsd:gYear ;
-            ex:instituicaoFormadora id:universidade-exemplo ],
-        [ a ex:Formacao ;
             rdfs:label "Doutorado em Ciência da Computação"@pt-BR ;
             ex:anoConclusao "2018"^^xsd:gYear ;
+            ex:instituicaoFormadora id:universidade-exemplo ],
+        [ a ex:Formacao ;
+            rdfs:label "Graduação em Sistemas de Informação"@pt-BR ;
+            ex:anoConclusao "2009"^^xsd:gYear ;
             ex:instituicaoFormadora id:universidade-exemplo ] ;
     ex:instituicao id:ufrrj ;
     ex:leciona id:banco-de-dados,
@@ -225,14 +264,14 @@ id:ana-exemplo a ex:Docente ;
         id:oferta-web-semantica ;
     ex:participaGrupo id:sistemas-inteligentes ;
     ex:participaProjeto id:projeto-dados-abertos ;
-    ex:possuiParticipacao <http://localhost:8000/ontologia/dados.ttl#participacao/ana-exemplo/projeto-dados-abertos> ;
-    ex:termoVinculo <http://localhost:8000/ontologia/dados.ttl#termo/professor-associado> ;
-    ex:unidade id:ice ;
-    dcterms:description "Atuo no ensino e na orientação de estudantes em Web Semântica, Engenharia de Conhecimento e Dados Abertos. Minha pesquisa envolve modelagem e interligação de dados acadêmicos."@pt-BR ;
-    foaf:name "Ana da Silva"@pt-BR ;
-    foaf:page <http://localhost:8000/perfis/ana-exemplo/> .
+    ex:possuiParticipacao <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/ana-exemplo/projeto-dados-abertos> ;
+    ex:termoVinculo <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/professor-associado> ;
+    ex:unidade id:ice .
 
 id:beatriz-campos a ex:Discente ;
+    dcterms:description "Curso Licenciatura em Matemática e desenvolvo visualizações para analisar indicadores agregados de interesse público."@pt-BR ;
+    foaf:name "Beatriz Campos Ribeiro"@pt-BR ;
+    foaf:page <https://victorhtomaz.github.io/Conecta-Rural/perfis/beatriz-campos/> ;
     ex:area id:dados-abertos ;
     ex:cursa id:licenciatura-matematica ;
     ex:estuda id:modelagem-matematica ;
@@ -243,13 +282,21 @@ id:beatriz-campos a ex:Discente ;
     ex:instituicao id:ufrrj ;
     ex:participaGrupo id:modelagem-aberta ;
     ex:participaProjeto id:projeto-modelagem ;
-    ex:termoVinculo <http://localhost:8000/ontologia/dados.ttl#termo/discente-licenciatura> ;
-    ex:unidade id:ice ;
-    dcterms:description "Curso Licenciatura em Matemática e desenvolvo visualizações para analisar indicadores agregados de interesse público."@pt-BR ;
-    foaf:name "Beatriz Campos Ribeiro"@pt-BR ;
-    foaf:page <http://localhost:8000/perfis/beatriz-campos/> .
+    ex:possuiParticipacao <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/beatriz-campos/projeto-modelagem> ;
+    ex:termoVinculo <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-licenciatura> ;
+    ex:unidade id:ice .
+
+id:inteligencia-artificial a skos:Concept,
+        ex:Area ;
+    rdfs:label "Inteligência Artificial"@pt-BR ;
+    rdfs:seeAlso <https://www.wikidata.org/entity/Q11660> ;
+    skos:inScheme id:esquema-areas ;
+    skos:prefLabel "Inteligência Artificial"@pt-BR .
 
 id:joao-exemplo a ex:Discente ;
+    dcterms:description "Estudo Sistemas de Informação e me interesso por aplicações web, dados abertos e inteligência artificial. Colaboro com protótipos de catálogo de dados."@pt-BR ;
+    foaf:name "João Pereira"@pt-BR ;
+    foaf:page <https://victorhtomaz.github.io/Conecta-Rural/perfis/joao-exemplo/> ;
     ex:area id:dados-abertos,
         id:desenvolvimento-web,
         id:inteligencia-artificial ;
@@ -264,18 +311,15 @@ id:joao-exemplo a ex:Discente ;
     ex:participaGrupo id:sistemas-inteligentes ;
     ex:participaProjeto id:projeto-academico,
         id:projeto-dados-abertos ;
-    ex:termoVinculo <http://localhost:8000/ontologia/dados.ttl#termo/discente-bacharelado> ;
-    ex:unidade id:ice ;
-    dcterms:description "Estudo Sistemas de Informação e me interesso por aplicações web, dados abertos e inteligência artificial. Colaboro com protótipos de catálogo de dados."@pt-BR ;
-    foaf:name "João Pereira"@pt-BR ;
-    foaf:page <http://localhost:8000/perfis/joao-exemplo/> .
-
-id:projeto-modelagem a ex:Projeto,
-        ex:ProjetoPesquisa ;
-    rdfs:label "Modelagem de Indicadores Abertos"@pt-BR ;
-    dcterms:description "Análise de indicadores públicos agregados."@pt-BR .
+    ex:possuiParticipacao <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/joao-exemplo/projeto-academico>,
+        <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/joao-exemplo/projeto-dados-abertos> ;
+    ex:termoVinculo <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente-bacharelado> ;
+    ex:unidade id:ice .
 
 id:rafael-monteiro a ex:Docente ;
+    dcterms:description "Investigo modelos quantitativos para dados públicos e colaboro na publicação de conjuntos de dados acadêmicos."@pt-BR ;
+    foaf:name "Rafael Monteiro Duarte"@pt-BR ;
+    foaf:page <https://victorhtomaz.github.io/Conecta-Rural/perfis/rafael-monteiro/> ;
     ex:area id:dados-abertos,
         id:inteligencia-artificial ;
     ex:cargo "Professor Adjunto"@pt-BR ;
@@ -289,29 +333,43 @@ id:rafael-monteiro a ex:Docente ;
     ex:participaGrupo id:modelagem-aberta ;
     ex:participaProjeto id:projeto-dados-abertos,
         id:projeto-modelagem ;
-    ex:possuiParticipacao <http://localhost:8000/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-dados-abertos>,
-        <http://localhost:8000/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-modelagem> ;
-    ex:termoVinculo <http://localhost:8000/ontologia/dados.ttl#termo/professor-adjunto> ;
-    ex:unidade id:ice ;
-    dcterms:description "Investigo modelos quantitativos para dados públicos e colaboro na publicação de conjuntos de dados acadêmicos."@pt-BR ;
-    foaf:name "Rafael Monteiro Duarte"@pt-BR ;
-    foaf:page <http://localhost:8000/perfis/rafael-monteiro/> .
+    ex:possuiParticipacao <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-dados-abertos>,
+        <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#participacao/rafael-monteiro/projeto-modelagem> ;
+    ex:termoVinculo <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/professor-adjunto> ;
+    ex:unidade id:ice .
 
-<http://localhost:8000/ontologia/dados.ttl#termo/papeis-pesquisa> a skos:Concept ;
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/atuacao-pesquisa> a skos:Concept ;
+    skos:altLabel "Atividades de Pesquisa"@pt-BR ;
+    skos:inScheme id:esquema-termos-institucionais ;
+    skos:prefLabel "Atuação em Pesquisa"@pt-BR .
+
+<https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/papeis-pesquisa> a skos:Concept ;
+    skos:altLabel "Papéis em Pesquisa"@pt-BR ;
+    skos:broader <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/atuacao-pesquisa> ;
     skos:inScheme id:esquema-termos-institucionais ;
     skos:prefLabel "Papéis em Grupos e Projetos de Pesquisa"@pt-BR .
 
-id:dados-abertos a ex:Area,
-        skos:Concept ;
+id:projeto-modelagem a ex:Projeto,
+        ex:ProjetoPesquisa ;
+    rdfs:label "Modelagem de Indicadores Abertos"@pt-BR ;
+    dcterms:description "Análise de indicadores públicos agregados."@pt-BR .
+
+id:universidade-exemplo a ex:Instituicao ;
+    rdfs:label "Universidade Exemplo"@pt-BR .
+
+id:dados-abertos a skos:Concept,
+        ex:Area ;
     rdfs:label "Dados Abertos"@pt-BR ;
     rdfs:seeAlso <https://www.wikidata.org/entity/Q309901> ;
     skos:inScheme id:esquema-areas ;
     skos:prefLabel "Dados Abertos"@pt-BR .
 
-id:universidade-exemplo a ex:Instituicao ;
-    rdfs:label "Universidade Exemplo"@pt-BR .
-
 id:esquema-areas a skos:ConceptScheme ;
+    skos:hasTopConcept id:dados-abertos,
+        id:desenvolvimento-web,
+        id:engenharia-do-conhecimento,
+        id:inteligencia-artificial,
+        id:web-semantica ;
     skos:prefLabel "Áreas do diretório acadêmico"@pt-BR .
 
 id:projeto-dados-abertos a ex:Projeto,
@@ -320,15 +378,16 @@ id:projeto-dados-abertos a ex:Projeto,
     dcterms:description "Integração e publicação de dados acadêmicos."@pt-BR .
 
 id:ufrrj a ex:Instituicao ;
-    rdfs:label "Universidade Federal Rural do Rio de Janeiro"@pt-BR .
+    rdfs:label "Universidade Federal Rural do Rio de Janeiro"@pt-BR ;
+    owl:sameAs <https://www.wikidata.org/entity/Q7834196> .
 
 id:ice a ex:UnidadeAcademica ;
     rdfs:label "Instituto de Ciências Exatas"@pt-BR ;
     org:unitOf id:ufrrj .
 
 id:esquema-termos-institucionais a skos:ConceptScheme ;
-    skos:hasTopConcept <http://localhost:8000/ontologia/dados.ttl#termo/discente>,
-        <http://localhost:8000/ontologia/dados.ttl#termo/docente>,
-        <http://localhost:8000/ontologia/dados.ttl#termo/papeis-pesquisa> ;
+    skos:hasTopConcept <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/atuacao-pesquisa>,
+        <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/discente>,
+        <https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#termo/docente> ;
     skos:prefLabel "Termos institucionais do diretório"@pt-BR .
 

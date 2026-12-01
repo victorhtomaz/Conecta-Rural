@@ -3,8 +3,8 @@ PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?projeto ?docente ?discente WHERE {
-  ?d a ex:Docente ; foaf:name ?docente ; ex:participaProjeto ?pj .
-  ?s a ex:Discente ; foaf:name ?discente ; ex:participaProjeto ?pj .
+  ?d a ex:Docente ; foaf:name ?docente ; ex:possuiParticipacao/ex:noProjeto ?pj .
+  ?s a ex:Discente ; foaf:name ?discente ; ex:possuiParticipacao/ex:noProjeto ?pj .
   ?pj a ex:ProjetoPesquisa ; rdfs:label ?projeto .
   FILTER(?d != ?s)
 }

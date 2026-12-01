@@ -23,9 +23,14 @@ em `perfis`, `entidades` ou `termosInstitucionais`. No RDF, a referência
 | `perfis.*.formacoes` | Lista de objetos com `titulo`, chave `instituicao` e `ano` opcional. | `ex:formacao`, com `rdfs:label`, `ex:instituicaoFormadora` e `ex:anoConclusao` quando houver. |
 | `perfis.*.projetos` | Lista de chaves. Quem participa do mesmo projeto usa a mesma chave. | `ex:participaProjeto`. |
 | `perfis.*.papeisProjeto` | Objeto opcional. A chave precisa aparecer em `projetos`. O valor aponta para `termosInstitucionais`. | `ex:possuiParticipacao` para o registro com `ex:noProjeto` e `ex:papelNoProjeto`. |
-| `entidades.*.superior`, `entidades.*.unidade` | Chaves que registram a hierarquia institucional ou a unidade responsável pelo curso. | `org:unitOf`, `ex:unidadeDoCurso`. |
+| `perfis.*.atividades` | Lista opcional de textos descrevendo atividades acadêmicas complementares (ex.: monitoria). | `ex:atividade` com literal `rdf:langString`. |
+| `entidades.*.superior`, `entidades.*.unidade` | Chaves que registram a hierarquia institucional ou a unidade responsável pelo curso. | `org:unitOf` (unidade → instituição), `org:subOrganizationOf` (departamento → unidade) e `ex:unidadeDoCurso`. |
 | `entidades.*.pesquisa` | Booleano opcional de projeto. `true` indica projeto de pesquisa. | Tipo adicional `ex:ProjetoPesquisa`. |
 | `entidades.*.ano`, `entidades.*.autores` | Em uma produção, ano inteiro e lista com pelo menos uma chave válida de perfil. | `dct:issued` com `xsd:gYear` e `ex:autor` para cada autor registrado. |
+| `entidades.*.referencia`, `entidades.*.mesmoComo` | URIs HTTPS do Wikidata em `Area` (`referencia`) e `Instituicao` (`mesmoComo`). | `rdfs:seeAlso` (áreas) e `owl:sameAs` (instituição). |
+| `atualizacao`, `fontes`, `fontesInstitucionais` | Metadados globais do catálogo: data ISO (`AAAA-MM-DD`), lista de fontes textuais e URLs institucionais de referência. | `dct:modified`, `dct:source` e `rdfs:seeAlso` em `id:catalogo` (`dcat:Dataset`). |
+
+> **Nota sobre o escopo:** As seções 2 a 10 abaixo e o esquema [perfis-academicos.xsd](schema/perfis-academicos.xsd) documentam o **modelo conceitual ampliado de referência** do domínio universitário da UFRRJ, enquanto a tabela acima documenta o recorte operacional implementado em `catalogo.json`, `ontologia/modelo.ttl` e `dados.ttl`.
 
 ### Convenções Adotadas
 - **Nomenclatura:** todos os campos e propriedades seguem estritamente o padrão `camelCase`.

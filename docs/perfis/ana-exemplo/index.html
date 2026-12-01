@@ -8,7 +8,153 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../estilos.css">
   <link rel="alternate" type="text/turtle" title="Grafo de dados em Turtle" href="../../ontologia/dados.ttl">
-<link rel="canonical" href="http://localhost:8000/perfis/ana-exemplo/"></head>
+  <link rel="canonical" href="https://victorhtomaz.github.io/Conecta-Rural/perfis/ana-exemplo/">
+  <script type="application/ld+json">
+{
+  "@context": {
+    "ex": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl#",
+    "id": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@language": "pt-BR"
+  },
+  "@id": "id:ana-exemplo",
+  "@type": "ex:Docente",
+  "foaf:name": "Ana da Silva",
+  "dcterms:description": "Atuo no ensino e na orientação de estudantes em Web Semântica, Engenharia de Conhecimento e Dados Abertos. Minha pesquisa envolve modelagem e interligação de dados acadêmicos.",
+  "foaf:page": {
+    "@id": "https://victorhtomaz.github.io/Conecta-Rural/perfis/ana-exemplo/"
+  },
+  "ex:instituicao": {
+    "@id": "id:ufrrj"
+  },
+  "ex:unidade": {
+    "@id": "id:ice"
+  },
+  "ex:departamento": {
+    "@id": "id:computacao"
+  },
+  "ex:cargo": "Professora Associada",
+  "ex:termoVinculo": {
+    "@id": "id:termo/professor-associado",
+    "skos:prefLabel": "Professor Associado"
+  },
+  "ex:area": [
+    {
+      "@id": "id:web-semantica",
+      "rdfs:label": "Web Semântica"
+    },
+    {
+      "@id": "id:engenharia-do-conhecimento",
+      "rdfs:label": "Engenharia de Conhecimento"
+    },
+    {
+      "@id": "id:dados-abertos",
+      "rdfs:label": "Dados Abertos"
+    }
+  ],
+  "ex:leciona": [
+    {
+      "@id": "id:oferta-web-semantica",
+      "rdfs:label": "Web Semântica"
+    },
+    {
+      "@id": "id:banco-de-dados",
+      "rdfs:label": "Banco de Dados"
+    },
+    {
+      "@id": "id:engenharia-de-software",
+      "rdfs:label": "Engenharia de Software"
+    }
+  ],
+  "ex:participaProjeto": [
+    {
+      "@id": "id:projeto-dados-abertos",
+      "rdfs:label": "Projeto Exemplo de Dados Abertos"
+    }
+  ],
+  "ex:participaGrupo": [
+    {
+      "@id": "id:sistemas-inteligentes",
+      "rdfs:label": "Grupo de Pesquisa em Sistemas Inteligentes"
+    }
+  ],
+  "ex:possuiParticipacao": [
+    {
+      "@id": "id:participacao/ana-exemplo/projeto-dados-abertos",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-dados-abertos"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/coordenador-projeto-pesquisa",
+        "skos:prefLabel": "Coordenador de Projeto de Pesquisa"
+      }
+    }
+  ],
+  "ex:formacao": [
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Doutorado em Ciência da Computação",
+      "ex:instituicaoFormadora": {
+        "@id": "id:universidade-exemplo"
+      },
+      "ex:anoConclusao": {
+        "@value": "2018",
+        "@type": "xsd:gYear"
+      }
+    },
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Mestrado em Informática",
+      "ex:instituicaoFormadora": {
+        "@id": "id:universidade-exemplo"
+      },
+      "ex:anoConclusao": {
+        "@value": "2012",
+        "@type": "xsd:gYear"
+      }
+    },
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Graduação em Sistemas de Informação",
+      "ex:instituicaoFormadora": {
+        "@id": "id:universidade-exemplo"
+      },
+      "ex:anoConclusao": {
+        "@value": "2009",
+        "@type": "xsd:gYear"
+      }
+    }
+  ],
+  "@reverse": {
+    "ex:autor": [
+      {
+        "@id": "id:dados-conectados",
+        "@type": "ex:Publicacao",
+        "dcterms:title": "Exemplo de publicação sobre dados conectados",
+        "dcterms:issued": {
+          "@value": "2024",
+          "@type": "xsd:gYear"
+        }
+      },
+      {
+        "@id": "id:representacao-conhecimento",
+        "@type": "ex:Publicacao",
+        "dcterms:title": "Exemplo de estudo em representação do conhecimento",
+        "dcterms:issued": {
+          "@value": "2022",
+          "@type": "xsd:gYear"
+        }
+      }
+    ]
+  }
+}
+  </script>
+</head>
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -46,17 +192,17 @@
 </ul></section>
 
     <section class="card"><h2>Projetos</h2><ul class="clean-list">
-  <li>Projeto Exemplo de Dados Abertos · Integração e publicação de dados acadêmicos.</li>
-</ul></section>
-
+      <li>
+        <strong>Projeto Exemplo de Dados Abertos</strong> · Projeto de pesquisa · Papel: Coordenador de Projeto de Pesquisa<br>Integração e publicação de dados acadêmicos.      </li>
+    </ul></section>
     <section class="card"><h2>Grupos de pesquisa</h2><ul class="clean-list">
   <li>Grupo de Pesquisa em Sistemas Inteligentes</li>
 </ul></section>
 
     <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
-      <li><strong>Exemplo de publicação sobre dados conectados</strong> (2024)<br>
+      <li><strong>Exemplo de publicação sobre dados conectados</strong> (2024 · Publicação)<br>
 Ana da Silva, <a href="../rafael-monteiro/">Rafael Monteiro Duarte</a>      </li>
-      <li><strong>Exemplo de estudo em representação do conhecimento</strong> (2022)<br>
+      <li><strong>Exemplo de estudo em representação do conhecimento</strong> (2022 · Publicação)<br>
 Ana da Silva      </li>
     </ul></section>
   </div>
@@ -67,24 +213,19 @@ Ana da Silva      </li>
         <div><dt>Instituição</dt><dd>Universidade Federal Rural do Rio de Janeiro</dd></div>
         <div><dt>Unidade</dt><dd>Instituto de Ciências Exatas</dd></div>
         <div><dt>Departamento</dt><dd>Departamento de Computação</dd></div>
+        <div><dt>Classificação</dt><dd><a href="../../ontologia/dados.ttl#termo/professor-associado">Professor Associado</a></dd></div>
       </dl>
     </section>
     <section class="card"><h2>Currículo acadêmico</h2><ul class="social-links">
 <li><a href="#formacao">Formação</a></li><li><a href="#producoes">Produções</a></li>    </ul></section>
     <section class="card">
-      <h2>Serviços de perfis acadêmicos</h2>
-      <ul class="social-links">
-        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-      </ul>
-    </section>
-    <section class="card">
       <h2>Dados do perfil</h2>
       <p class="note">URI da pessoa</p>
-      <a class="uri" href="../../ontologia/dados.ttl#ana-exemplo">http://localhost:8000/ontologia/dados.ttl#ana-exemplo</a>
+      <a class="uri" href="../../ontologia/dados.ttl#ana-exemplo">https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#ana-exemplo</a>
       <ul class="clean-list">
-        <li><a href="https://www.wikidata.org/entity/Q54837">Web Semântica no Wikidata</a></li>
-        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a></li>
+        <li><a href="https://www.wikidata.org/entity/Q7834196">Universidade Federal Rural do Rio de Janeiro no Wikidata</a> (<code>owl:sameAs</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q54837">Web Semântica no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
       </ul>
     </section>
   </aside>

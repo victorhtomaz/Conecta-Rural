@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% set docente = perfil.tipo == 'Docente' %}
 {% block titulo %}{{ perfil.nome }}{% endblock %}
-{% block meta %}<link rel="canonical" href="{{ base }}perfis/{{ chave }}/">{% endblock %}
+{% block meta %}
+  <link rel="canonical" href="{{ base }}perfis/{{ chave }}/">
+  <script type="application/ld+json">
+{{ jsonld | safe }}
+  </script>
+{% endblock %}
 {% macro lista(titulo, chaves) %}
 {% if chaves %}
 <section class="card"><h2>{{ titulo }}</h2><ul class="clean-list">
@@ -37,7 +42,19 @@
     </ul></section>
     {% endif %}
     {{ lista('Disciplinas', perfil.get('disciplinas', [])) }}
-    {{ lista('Projetos', perfil.get('projetos', [])) }}
+    {% if perfil.get('projetos') %}
+    {% set papeis = perfil.get('papeisProjeto', {}) %}
+    <section class="card"><h2>Projetos</h2><ul class="clean-list">
+      {% for ref in perfil.projetos %}
+      <li>
+        <strong>{{ entidades[ref].nome }}</strong>
+        {%- if entidades[ref].get('pesquisa') %} · Projeto de pesquisa{% endif %}
+        {%- if ref in papeis %} · Papel: {{ termos[papeis[ref]].nome }}{% endif %}
+        {%- if entidades[ref].get('descricao') %}<br>{{ entidades[ref].descricao }}{% endif %}
+      </li>
+      {% endfor %}
+    </ul></section>
+    {% endif %}
     {{ lista('Grupos de pesquisa', perfil.get('grupos', [])) }}
     {% if perfil.get('atividades') %}
     <section class="card"><h2>Atividades acadêmicas</h2><ul class="clean-list">
@@ -47,7 +64,7 @@
     {% if producoes %}
     <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
       {% for item in producoes %}
-      <li><strong>{{ item.nome }}</strong> ({{ item.ano }})<br>
+      <li><strong>{{ item.nome }}</strong> ({{ item.ano }} · {{ 'Publicação' if item.tipo == 'Publicacao' else 'Trabalho acadêmico' }})<br>
         {% for autor in item.autores -%}
         {% if autor == chave %}{{ perfis[autor].nome }}{% else %}<a href="../{{ autor }}/">{{ perfis[autor].nome }}</a>{% endif %}{{ ', ' if not loop.last else '' }}
         {%- endfor %}
@@ -67,6 +84,9 @@
         {% else %}
         <div><dt>Curso</dt><dd>{{ entidades[perfil.curso].nome }}</dd></div>
         {% endif %}
+        {% if perfil.get('termoVinculo') %}
+        <div><dt>Classificação</dt><dd><a href="{{ raiz }}ontologia/dados.ttl#termo/{{ perfil.termoVinculo }}">{{ termos[perfil.termoVinculo].nome }}</a></dd></div>
+        {% endif %}
       </dl>
     </section>
     {% if perfil.get('formacoes') or producoes or perfil.get('links') %}
@@ -77,23 +97,17 @@
     </ul></section>
     {% endif %}
     <section class="card">
-      <h2>Serviços de perfis acadêmicos</h2>
-      <ul class="social-links">
-        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-      </ul>
-    </section>
-    <section class="card">
       <h2>Dados do perfil</h2>
       <p class="note">URI da pessoa</p>
       <a class="uri" href="{{ raiz }}ontologia/dados.ttl#{{ chave }}">{{ uri }}</a>
-      {% if perfil.get('areas') %}
       <ul class="clean-list">
-        {% for ref in perfil.areas if entidades[ref].get('referencia') %}
-        <li><a href="{{ entidades[ref].referencia }}">{{ entidades[ref].nome }} no Wikidata</a></li>
+        {% if entidades[perfil.instituicao].get('mesmoComo') %}
+        <li><a href="{{ entidades[perfil.instituicao].mesmoComo }}">{{ entidades[perfil.instituicao].nome }} no Wikidata</a> (<code>owl:sameAs</code>)</li>
+        {% endif %}
+        {% for ref in perfil.get('areas', []) if entidades[ref].get('referencia') %}
+        <li><a href="{{ entidades[ref].referencia }}">{{ entidades[ref].nome }} no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
         {% endfor %}
       </ul>
-      {% endif %}
     </section>
   </aside>
 </div>

@@ -8,7 +8,140 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../estilos.css">
   <link rel="alternate" type="text/turtle" title="Grafo de dados em Turtle" href="../../ontologia/dados.ttl">
-<link rel="canonical" href="http://localhost:8000/perfis/joao-exemplo/"></head>
+  <link rel="canonical" href="https://victorhtomaz.github.io/Conecta-Rural/perfis/joao-exemplo/">
+  <script type="application/ld+json">
+{
+  "@context": {
+    "ex": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl#",
+    "id": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@language": "pt-BR"
+  },
+  "@id": "id:joao-exemplo",
+  "@type": "ex:Discente",
+  "foaf:name": "João Pereira",
+  "dcterms:description": "Estudo Sistemas de Informação e me interesso por aplicações web, dados abertos e inteligência artificial. Colaboro com protótipos de catálogo de dados.",
+  "foaf:page": {
+    "@id": "https://victorhtomaz.github.io/Conecta-Rural/perfis/joao-exemplo/"
+  },
+  "ex:instituicao": {
+    "@id": "id:ufrrj"
+  },
+  "ex:unidade": {
+    "@id": "id:ice"
+  },
+  "ex:cursa": {
+    "@id": "id:sistemas-de-informacao"
+  },
+  "ex:ingresso": {
+    "@value": "2024",
+    "@type": "xsd:gYear"
+  },
+  "ex:termoVinculo": {
+    "@id": "id:termo/discente-bacharelado",
+    "skos:prefLabel": "Discente de Bacharelado"
+  },
+  "ex:area": [
+    {
+      "@id": "id:desenvolvimento-web",
+      "rdfs:label": "Desenvolvimento Web"
+    },
+    {
+      "@id": "id:dados-abertos",
+      "rdfs:label": "Dados Abertos"
+    },
+    {
+      "@id": "id:inteligencia-artificial",
+      "rdfs:label": "Inteligência Artificial"
+    }
+  ],
+  "ex:estuda": [
+    {
+      "@id": "id:banco-de-dados",
+      "rdfs:label": "Banco de Dados"
+    }
+  ],
+  "ex:participaProjeto": [
+    {
+      "@id": "id:projeto-academico",
+      "rdfs:label": "Projeto Acadêmico Exemplo"
+    },
+    {
+      "@id": "id:projeto-dados-abertos",
+      "rdfs:label": "Projeto Exemplo de Dados Abertos"
+    }
+  ],
+  "ex:participaGrupo": [
+    {
+      "@id": "id:sistemas-inteligentes",
+      "rdfs:label": "Grupo de Pesquisa em Sistemas Inteligentes"
+    }
+  ],
+  "ex:possuiParticipacao": [
+    {
+      "@id": "id:participacao/joao-exemplo/projeto-academico",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-academico"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/voluntario-iniciacao-cientifica",
+        "skos:prefLabel": "Voluntário de Iniciação Científica"
+      }
+    },
+    {
+      "@id": "id:participacao/joao-exemplo/projeto-dados-abertos",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-dados-abertos"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/bolsista-iniciacao-cientifica",
+        "skos:prefLabel": "Bolsista de Iniciação Científica"
+      }
+    }
+  ],
+  "ex:formacao": [
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Bacharelado em Sistemas de Informação (em andamento)",
+      "ex:instituicaoFormadora": {
+        "@id": "id:ufrrj"
+      }
+    }
+  ],
+  "ex:atividade": [
+    "Monitoria de Banco de Dados"
+  ],
+  "@reverse": {
+    "ex:autor": [
+      {
+        "@id": "id:apresentacao-evento",
+        "@type": "ex:TrabalhoAcademico",
+        "dcterms:title": "Apresentação de trabalho em evento universitário",
+        "dcterms:issued": {
+          "@value": "2025",
+          "@type": "xsd:gYear"
+        }
+      },
+      {
+        "@id": "id:prototipo-catalogo",
+        "@type": "ex:TrabalhoAcademico",
+        "dcterms:title": "Protótipo de aplicação para organização de dados acadêmicos",
+        "dcterms:issued": {
+          "@value": "2025",
+          "@type": "xsd:gYear"
+        }
+      }
+    ]
+  }
+}
+  </script>
+</head>
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -42,10 +175,11 @@
 </ul></section>
 
     <section class="card"><h2>Projetos</h2><ul class="clean-list">
-  <li>Projeto Acadêmico Exemplo · Protótipo de catálogo com dados reutilizáveis.</li>
-  <li>Projeto Exemplo de Dados Abertos · Integração e publicação de dados acadêmicos.</li>
-</ul></section>
-
+      <li>
+        <strong>Projeto Acadêmico Exemplo</strong> · Papel: Voluntário de Iniciação Científica<br>Protótipo de catálogo com dados reutilizáveis.      </li>
+      <li>
+        <strong>Projeto Exemplo de Dados Abertos</strong> · Projeto de pesquisa · Papel: Bolsista de Iniciação Científica<br>Integração e publicação de dados acadêmicos.      </li>
+    </ul></section>
     <section class="card"><h2>Grupos de pesquisa</h2><ul class="clean-list">
   <li>Grupo de Pesquisa em Sistemas Inteligentes</li>
 </ul></section>
@@ -53,9 +187,9 @@
     <section class="card"><h2>Atividades acadêmicas</h2><ul class="clean-list">
 <li>Monitoria de Banco de Dados</li>    </ul></section>
     <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
-      <li><strong>Apresentação de trabalho em evento universitário</strong> (2025)<br>
+      <li><strong>Apresentação de trabalho em evento universitário</strong> (2025 · Trabalho acadêmico)<br>
 João Pereira      </li>
-      <li><strong>Protótipo de aplicação para organização de dados acadêmicos</strong> (2025)<br>
+      <li><strong>Protótipo de aplicação para organização de dados acadêmicos</strong> (2025 · Trabalho acadêmico)<br>
 João Pereira      </li>
     </ul></section>
   </div>
@@ -66,24 +200,19 @@ João Pereira      </li>
         <div><dt>Instituição</dt><dd>Universidade Federal Rural do Rio de Janeiro</dd></div>
         <div><dt>Unidade</dt><dd>Instituto de Ciências Exatas</dd></div>
         <div><dt>Curso</dt><dd>Sistemas de Informação</dd></div>
+        <div><dt>Classificação</dt><dd><a href="../../ontologia/dados.ttl#termo/discente-bacharelado">Discente de Bacharelado</a></dd></div>
       </dl>
     </section>
     <section class="card"><h2>Currículo acadêmico</h2><ul class="social-links">
 <li><a href="#formacao">Formação</a></li><li><a href="#producoes">Produções</a></li>    </ul></section>
     <section class="card">
-      <h2>Serviços de perfis acadêmicos</h2>
-      <ul class="social-links">
-        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-      </ul>
-    </section>
-    <section class="card">
       <h2>Dados do perfil</h2>
       <p class="note">URI da pessoa</p>
-      <a class="uri" href="../../ontologia/dados.ttl#joao-exemplo">http://localhost:8000/ontologia/dados.ttl#joao-exemplo</a>
+      <a class="uri" href="../../ontologia/dados.ttl#joao-exemplo">https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#joao-exemplo</a>
       <ul class="clean-list">
-        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a></li>
-        <li><a href="https://www.wikidata.org/entity/Q11660">Inteligência Artificial no Wikidata</a></li>
+        <li><a href="https://www.wikidata.org/entity/Q7834196">Universidade Federal Rural do Rio de Janeiro no Wikidata</a> (<code>owl:sameAs</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q11660">Inteligência Artificial no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
       </ul>
     </section>
   </aside>

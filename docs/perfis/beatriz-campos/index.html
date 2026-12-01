@@ -8,7 +8,114 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../estilos.css">
   <link rel="alternate" type="text/turtle" title="Grafo de dados em Turtle" href="../../ontologia/dados.ttl">
-<link rel="canonical" href="http://localhost:8000/perfis/beatriz-campos/"></head>
+  <link rel="canonical" href="https://victorhtomaz.github.io/Conecta-Rural/perfis/beatriz-campos/">
+  <script type="application/ld+json">
+{
+  "@context": {
+    "ex": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/ontologia.owl#",
+    "id": "https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@language": "pt-BR"
+  },
+  "@id": "id:beatriz-campos",
+  "@type": "ex:Discente",
+  "foaf:name": "Beatriz Campos Ribeiro",
+  "dcterms:description": "Curso Licenciatura em Matemática e desenvolvo visualizações para analisar indicadores agregados de interesse público.",
+  "foaf:page": {
+    "@id": "https://victorhtomaz.github.io/Conecta-Rural/perfis/beatriz-campos/"
+  },
+  "ex:instituicao": {
+    "@id": "id:ufrrj"
+  },
+  "ex:unidade": {
+    "@id": "id:ice"
+  },
+  "ex:cursa": {
+    "@id": "id:licenciatura-matematica"
+  },
+  "ex:ingresso": {
+    "@value": "2025",
+    "@type": "xsd:gYear"
+  },
+  "ex:termoVinculo": {
+    "@id": "id:termo/discente-licenciatura",
+    "skos:prefLabel": "Discente de Licenciatura"
+  },
+  "ex:area": [
+    {
+      "@id": "id:dados-abertos",
+      "rdfs:label": "Dados Abertos"
+    }
+  ],
+  "ex:estuda": [
+    {
+      "@id": "id:modelagem-matematica",
+      "rdfs:label": "Modelagem Matemática"
+    }
+  ],
+  "ex:participaProjeto": [
+    {
+      "@id": "id:projeto-modelagem",
+      "rdfs:label": "Modelagem de Indicadores Abertos"
+    }
+  ],
+  "ex:participaGrupo": [
+    {
+      "@id": "id:modelagem-aberta",
+      "rdfs:label": "Grupo de Modelagem Aberta"
+    }
+  ],
+  "ex:possuiParticipacao": [
+    {
+      "@id": "id:participacao/beatriz-campos/projeto-modelagem",
+      "@type": "ex:ParticipacaoProjeto",
+      "ex:noProjeto": {
+        "@id": "id:projeto-modelagem"
+      },
+      "ex:papelNoProjeto": {
+        "@id": "id:termo/bolsista-iniciacao-cientifica",
+        "skos:prefLabel": "Bolsista de Iniciação Científica"
+      }
+    }
+  ],
+  "ex:formacao": [
+    {
+      "@type": "ex:Formacao",
+      "rdfs:label": "Licenciatura em Matemática (em andamento)",
+      "ex:instituicaoFormadora": {
+        "@id": "id:ufrrj"
+      }
+    }
+  ],
+  "@reverse": {
+    "ex:autor": [
+      {
+        "@id": "id:painel-indicadores",
+        "@type": "ex:TrabalhoAcademico",
+        "dcterms:title": "Painel de indicadores agregados",
+        "dcterms:issued": {
+          "@value": "2026",
+          "@type": "xsd:gYear"
+        }
+      },
+      {
+        "@id": "id:indicadores-abertos",
+        "@type": "ex:Publicacao",
+        "dcterms:title": "Modelos para indicadores abertos",
+        "dcterms:issued": {
+          "@value": "2025",
+          "@type": "xsd:gYear"
+        }
+      }
+    ]
+  }
+}
+  </script>
+</head>
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -42,17 +149,17 @@
 </ul></section>
 
     <section class="card"><h2>Projetos</h2><ul class="clean-list">
-  <li>Modelagem de Indicadores Abertos · Análise de indicadores públicos agregados.</li>
-</ul></section>
-
+      <li>
+        <strong>Modelagem de Indicadores Abertos</strong> · Projeto de pesquisa · Papel: Bolsista de Iniciação Científica<br>Análise de indicadores públicos agregados.      </li>
+    </ul></section>
     <section class="card"><h2>Grupos de pesquisa</h2><ul class="clean-list">
   <li>Grupo de Modelagem Aberta</li>
 </ul></section>
 
     <section class="card" id="producoes"><h2>Produções acadêmicas</h2><ul class="clean-list">
-      <li><strong>Painel de indicadores agregados</strong> (2026)<br>
+      <li><strong>Painel de indicadores agregados</strong> (2026 · Trabalho acadêmico)<br>
 Beatriz Campos Ribeiro      </li>
-      <li><strong>Modelos para indicadores abertos</strong> (2025)<br>
+      <li><strong>Modelos para indicadores abertos</strong> (2025 · Publicação)<br>
 <a href="../rafael-monteiro/">Rafael Monteiro Duarte</a>, Beatriz Campos Ribeiro      </li>
     </ul></section>
   </div>
@@ -63,23 +170,18 @@ Beatriz Campos Ribeiro      </li>
         <div><dt>Instituição</dt><dd>Universidade Federal Rural do Rio de Janeiro</dd></div>
         <div><dt>Unidade</dt><dd>Instituto de Ciências Exatas</dd></div>
         <div><dt>Curso</dt><dd>Licenciatura em Matemática</dd></div>
+        <div><dt>Classificação</dt><dd><a href="../../ontologia/dados.ttl#termo/discente-licenciatura">Discente de Licenciatura</a></dd></div>
       </dl>
     </section>
     <section class="card"><h2>Currículo acadêmico</h2><ul class="social-links">
 <li><a href="#formacao">Formação</a></li><li><a href="#producoes">Produções</a></li>    </ul></section>
     <section class="card">
-      <h2>Serviços de perfis acadêmicos</h2>
-      <ul class="social-links">
-        <li><a href="https://lattes.cnpq.br/">Plataforma Lattes</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-      </ul>
-    </section>
-    <section class="card">
       <h2>Dados do perfil</h2>
       <p class="note">URI da pessoa</p>
-      <a class="uri" href="../../ontologia/dados.ttl#beatriz-campos">http://localhost:8000/ontologia/dados.ttl#beatriz-campos</a>
+      <a class="uri" href="../../ontologia/dados.ttl#beatriz-campos">https://victorhtomaz.github.io/Conecta-Rural/ontologia/dados.ttl#beatriz-campos</a>
       <ul class="clean-list">
-        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a></li>
+        <li><a href="https://www.wikidata.org/entity/Q7834196">Universidade Federal Rural do Rio de Janeiro no Wikidata</a> (<code>owl:sameAs</code>)</li>
+        <li><a href="https://www.wikidata.org/entity/Q309901">Dados Abertos no Wikidata</a> (<code>rdfs:seeAlso</code>)</li>
       </ul>
     </section>
   </aside>

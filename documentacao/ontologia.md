@@ -12,7 +12,7 @@ flowchart LR
     Pessoa -->|ex:unidade| UnidadeAcademica
     Docente -->|ex:departamento| Departamento
     Discente -->|ex:cursa| Curso
-    Departamento -->|org:unitOf| UnidadeAcademica
+    Departamento -->|org:subOrganizationOf| UnidadeAcademica
     UnidadeAcademica -->|org:unitOf| Instituicao
     Curso -->|ex:unidadeDoCurso| UnidadeAcademica
     Pessoa -->|ex:area| Area
@@ -43,7 +43,7 @@ ontologia, incluindo as relações de formação, disciplinas e grupos.
 | `Pessoa` | `foaf:Person` | Pessoa representada no diretório |
 | `Docente` | `ex:Pessoa` | Pessoa que atua na docência |
 | `Discente` | `ex:Pessoa` | Pessoa matriculada em curso |
-| `Instituicao` | `org:Organization` | Universidade ou instituição de ensino |
+| `Instituicao` | `org:FormalOrganization` | Universidade ou instituição de ensino |
 | `UnidadeAcademica` | `org:OrganizationalUnit` | Unidade que agrega departamentos e cursos |
 | `Departamento` | `org:OrganizationalUnit` | Departamento vinculado a uma unidade |
 | `Curso` | — | Programa de formação |
@@ -82,7 +82,7 @@ Classes sem prefixo na tabela pertencem ao namespace `ex:`.
 | `ex:noProjeto` | ParticipacaoProjeto | Projeto | Identifica o projeto da participação |
 | `ex:papelNoProjeto` | ParticipacaoProjeto | `skos:Concept` | Identifica o papel naquele projeto |
 
-O vínculo entre departamento e unidade e entre unidade e instituição usa `org:unitOf`. A direção é da parte para a organização maior. A página e a pessoa usam `foaf:page` e `foaf:primaryTopic`, respectivamente da pessoa para o documento e do documento para seu assunto principal.
+O vínculo entre unidade acadêmica e instituição usa `org:unitOf` (aderente ao alcance `org:FormalOrganization`), enquanto o vínculo hierárquico entre departamento e unidade acadêmica usa `org:subOrganizationOf`. A direção é sempre da subunidade para a organização superior. A página e a pessoa usam `foaf:page` e `foaf:primaryTopic`, respectivamente da pessoa para o documento e do documento para seu assunto principal. Os metadados de publicação do conjunto de dados utilizam `dcat:Dataset` e `dcat:Distribution` com `dcterms:source`, `dcterms:modified`, `dcterms:license` e `dcterms:conformsTo`. Para interligação externa (LOD), `id:ufrrj` usa `owl:sameAs` para o item correspondente no Wikidata (`Q7834196`) e as áreas temáticas usam `rdfs:seeAlso` para os conceitos no Wikidata (`Q54837`, `Q309901` e `Q11660`).
 
 ## Propriedades de dados
 

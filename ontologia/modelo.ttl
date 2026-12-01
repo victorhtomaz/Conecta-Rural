@@ -17,7 +17,7 @@ ex:Docente a owl:Class ; rdfs:label "Docente"@pt-BR ; rdfs:subClassOf ex:Pessoa,
     [ a owl:Restriction ; owl:onProperty ex:departamento ; owl:someValuesFrom ex:Departamento ] .
 ex:Discente a owl:Class ; rdfs:label "Discente"@pt-BR ; rdfs:subClassOf ex:Pessoa,
     [ a owl:Restriction ; owl:onProperty ex:cursa ; owl:someValuesFrom ex:Curso ] .
-ex:Instituicao a owl:Class ; rdfs:label "Instituição"@pt-BR ; rdfs:subClassOf org:Organization .
+ex:Instituicao a owl:Class ; rdfs:label "Instituição"@pt-BR ; rdfs:subClassOf org:FormalOrganization .
 ex:UnidadeAcademica a owl:Class ; rdfs:label "Unidade acadêmica"@pt-BR ; rdfs:subClassOf org:OrganizationalUnit .
 ex:Departamento a owl:Class ; rdfs:label "Departamento"@pt-BR ; rdfs:subClassOf org:OrganizationalUnit .
 ex:Curso a owl:Class ; rdfs:label "Curso"@pt-BR .
@@ -77,14 +77,18 @@ ex:atividade a owl:DatatypeProperty ; rdfs:label "atividade acadêmica"@pt-BR ;
 ex:ParticipacaoProjeto a owl:Class ;
     rdfs:label "Participação em projeto"@pt-BR .
 ex:termoVinculo a owl:ObjectProperty ;
+    rdfs:label "termo de vínculo institucional"@pt-BR ;
     rdfs:domain ex:Pessoa ;
     rdfs:range skos:Concept .
 ex:possuiParticipacao a owl:ObjectProperty ;
+    rdfs:label "possui participação em projeto"@pt-BR ;
     rdfs:domain ex:Pessoa ;
     rdfs:range ex:ParticipacaoProjeto .
 ex:noProjeto a owl:ObjectProperty ;
+    rdfs:label "no projeto"@pt-BR ;
     rdfs:domain ex:ParticipacaoProjeto ;
     rdfs:range ex:Projeto .
 ex:papelNoProjeto a owl:ObjectProperty ;
+    rdfs:label "papel no projeto"@pt-BR ;
     rdfs:domain ex:ParticipacaoProjeto ;
     rdfs:range skos:Concept .
